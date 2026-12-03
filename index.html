@@ -1191,6 +1191,28 @@ html{scroll-behavior:smooth;scroll-padding-top:20px;overflow-x:clip}body{min-wid
 }
 </style>
 
+
+<style id="overall-warning-issuer-styles">
+#warningNoticesCard{min-width:0;}
+.overall-warning-issuer{margin-top:8px;min-width:0;}
+.overall-warning-divider{border-top:1px solid rgba(81,96,109,.18);margin:0 0 8px;}
+.overall-warning-heading{font-size:10px;line-height:1.2;font-weight:900;letter-spacing:.35px;color:#17324a;margin-bottom:6px;}
+.overall-warning-person{display:flex;align-items:center;justify-content:space-between;gap:8px;min-width:0;margin-bottom:7px;}
+.overall-warning-identity{min-width:0;}
+.overall-warning-name{font-size:15px;line-height:1.1;font-weight:900;color:#10222d;overflow-wrap:anywhere;}
+.overall-warning-position{font-size:10px;line-height:1.2;color:#536675;margin-top:3px;}
+.overall-warning-total{flex:0 0 auto;display:flex;flex-direction:column;align-items:center;justify-content:center;min-width:76px;padding:5px 7px;border:1px solid rgba(8,127,61,.2);border-radius:7px;background:rgba(8,127,61,.08);text-align:center;}
+.overall-warning-total strong{font-size:21px;line-height:1;font-weight:900;color:#087f3d;}
+.overall-warning-total span{font-size:7px;line-height:1.15;font-weight:800;letter-spacing:.2px;color:#315b45;margin-top:3px;}
+.overall-warning-category-heading{font-size:8px;line-height:1.2;font-weight:900;letter-spacing:.35px;color:#5b6b76;margin:5px 0 3px;}
+.overall-warning-categories{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:10px;align-content:start;max-height:150px;overflow-y:auto;overscroll-behavior:contain;padding:0 3px 0 0;scrollbar-width:thin;scrollbar-color:rgba(23,50,74,.28) transparent;}
+.overall-warning-category{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:5px;align-items:center;min-width:0;padding:3px 1px;border-bottom:1px solid rgba(81,96,109,.11);font-size:9px;line-height:1.2;}
+.overall-warning-category-name{min-width:0;color:#344454;overflow-wrap:anywhere;}
+.overall-warning-category-count{font-weight:900;color:#17324a;text-align:right;}
+.overall-warning-empty{grid-column:1/-1;font-size:9px;color:#687783;padding:4px 0;}
+.overall-warning-tie{font-size:8px;line-height:1.2;color:#697780;margin-top:4px;}
+@media(max-width:700px){.overall-warning-categories{grid-template-columns:minmax(0,1fr);max-height:135px}.overall-warning-heading{font-size:9px}.overall-warning-name{font-size:13px}.overall-warning-total{min-width:68px}}
+</style>
 </head><body>
 <div id="weatherAmbient" aria-hidden="true">
   <div class="ambient-sun"></div>
@@ -1403,7 +1425,7 @@ html{scroll-behavior:smooth;scroll-padding-top:20px;overflow-x:clip}body{min-wid
 })();
 </script>
 
-<section class="kpis" id="safetyOverview"><div class="card red"><div class="label">WARNING NOTICES</div><div class="value">2,162</div><div class="monthly-warning-total"><div class="monthly-warning-total-label"><span id="warningMonthlyLabel">November 2026</span> TOTAL WARNING NOTICES</div><div class="monthly-warning-total-value" id="totalMonthlyWarningCount">0</div></div></div><div class="card orange"><div class="label">STOP WORK NOTICES</div><div class="value">574</div><div class="monthly-warning-total"><div class="monthly-warning-total-label"><span id="stopworkMonthlyLabel">November 2026</span> TOTAL STOP WORK NOTICES</div><div class="monthly-warning-total-value stopwork-monthly-total-value" id="totalMonthlyStopWorkCount">0</div></div></div><section class="card warning-category-card" id="warningCategoryCard" aria-label="Warning notice category summary">
+<section class="kpis" id="safetyOverview"><div class="card red" id="warningNoticesCard"><div class="label">WARNING NOTICES</div><div class="value">2,162</div><div class="monthly-warning-total"><div class="monthly-warning-total-label"><span id="warningMonthlyLabel">November 2026</span> TOTAL WARNING NOTICES</div><div class="monthly-warning-total-value" id="totalMonthlyWarningCount">0</div></div><section class="overall-warning-issuer" aria-label="Overall top warning notice issuer"><div class="overall-warning-divider"></div><div class="overall-warning-heading">OVERALL TOP WARNING NOTICE ISSUER</div><div class="overall-warning-person"><div class="overall-warning-identity"><div class="overall-warning-name" id="overallWarningIssuerName">Loading...</div><div class="overall-warning-position" id="overallWarningIssuerPosition"></div></div><div class="overall-warning-total"><strong id="overallWarningIssuerCount">0</strong><span>OVERALL WARNING NOTICES ISSUED</span></div></div><div class="overall-warning-category-heading">CATEGORY BREAKDOWN</div><div class="overall-warning-categories" id="overallWarningIssuerCategories"><div class="overall-warning-empty">Calculating warning records...</div></div><div class="overall-warning-tie" id="overallWarningIssuerTie"></div></section></div><div class="card orange"><div class="label">STOP WORK NOTICES</div><div class="value">574</div><div class="monthly-warning-total"><div class="monthly-warning-total-label"><span id="stopworkMonthlyLabel">November 2026</span> TOTAL STOP WORK NOTICES</div><div class="monthly-warning-total-value stopwork-monthly-total-value" id="totalMonthlyStopWorkCount">0</div></div></div><section class="card warning-category-card" id="warningCategoryCard" aria-label="Warning notice category summary">
   <div class="category-card-head"><div class="category-card-title">📊 WARNING NOTICE CATEGORIES</div><div class="category-total" id="warningCategoryTotal">0 notices</div></div>
   <div class="category-list" id="warningCategoryList"><div class="category-loading">Loading category counts...</div></div>
   <div class="category-card-foot" id="warningCategoryFoot">Counts are based on the current warning notice log.</div>
@@ -2569,4 +2591,66 @@ function escapeHtml(s){return String(s??'').replace(/[&<>'"]/g,m=>({'&':'&amp;',
   #safetyOverview #topIssuerCard,#safetyOverview #topStopIssuerCard{grid-column:1 / -1 !important;grid-row:auto !important;}
 }
 </style>
+
+<script id="overall-warning-issuer-renderer">
+(function(){
+  'use strict';
+  const normalize=value=>String(value??'').normalize('NFKD').replace(/[\u0300-\u036f]/g,'').toUpperCase().replace(/[^A-Z0-9]+/g,' ').trim().split(/\s+/).filter(Boolean).join(' ');
+  const escapeHtml=value=>String(value).replace(/[&<>"']/g,char=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[char]));
+  function render(){
+    const warningEl=document.getElementById('warning-data');
+    const workerEl=document.getElementById('worker-data');
+    const nameEl=document.getElementById('overallWarningIssuerName');
+    const positionEl=document.getElementById('overallWarningIssuerPosition');
+    const countEl=document.getElementById('overallWarningIssuerCount');
+    const categoriesEl=document.getElementById('overallWarningIssuerCategories');
+    const tieEl=document.getElementById('overallWarningIssuerTie');
+    if(!warningEl||!nameEl||!countEl||!categoriesEl)return;
+    let warningData,workerData={columns:[],rows:[]};
+    try{warningData=JSON.parse(warningEl.textContent);if(workerEl)workerData=JSON.parse(workerEl.textContent);}catch(error){console.error('Unable to read overall warning issuer data:',error);categoriesEl.innerHTML='<div class="overall-warning-empty">Warning data could not be read.</div>';return;}
+    const warningColumns=Object.fromEntries((warningData.columns||[]).map((column,index)=>[normalize(column),index]));
+    const serialIndex=warningColumns['SERIAL NUMBER'],issuerIndex=warningColumns['ISSUED BY'],categoryIndex=warningColumns['VIOLATION CATEGORY'];
+    if([serialIndex,issuerIndex,categoryIndex].some(index=>index===undefined)){categoriesEl.innerHTML='<div class="overall-warning-empty">Required warning log fields are unavailable.</div>';return;}
+    const officialNames=[...document.querySelectorAll('#warningCategoryList .category-name')].map(el=>el.textContent.trim()).filter(Boolean);
+    const officialByKey=new Map(officialNames.map(name=>[normalize(name),name]));
+    officialByKey.set(normalize('Review Required'),'Review Required');
+    const issuers=new Map();
+    (warningData.rows||[]).forEach(row=>{
+      if(!/^WL-\d+/i.test(String(row[serialIndex]||'').trim()))return;
+      const rawName=String(row[issuerIndex]||'').trim();
+      const key=normalize(rawName);
+      if(!key)return;
+      let item=issuers.get(key);
+      if(!item){item={count:0,names:new Map(),categories:new Map()};issuers.set(key,item);}
+      item.count++;item.names.set(rawName,(item.names.get(rawName)||0)+1);
+      const rawCategory=String(row[categoryIndex]||'').trim();
+      const category=rawCategory?(officialByKey.get(normalize(rawCategory))||(normalize(rawCategory)==='REVIEW REQUIRED'?'Review Required':'Other / Unmapped')):'Uncategorized';
+      item.categories.set(category,(item.categories.get(category)||0)+1);
+    });
+    const ranked=[...issuers.entries()].sort((a,b)=>b[1].count-a[1].count||a[0].localeCompare(b[0]));
+    if(!ranked.length){nameEl.textContent='No warning issuer records';if(positionEl)positionEl.textContent='';countEl.textContent='0';categoriesEl.innerHTML='<div class="overall-warning-empty">No valid warning notice records were found.</div>';return;}
+    const [leaderKey,leader]=ranked[0];
+    const displayName=[...leader.names.entries()].sort((a,b)=>b[1]-a[1]||a[0].localeCompare(b[0]))[0][0];
+    nameEl.textContent=displayName.toUpperCase();countEl.textContent=leader.count.toLocaleString();
+    const workerColumns=Object.fromEntries((workerData.columns||[]).map((column,index)=>[normalize(column),index]));
+    const workerNameIndex=workerColumns['NAME'],workerPositionIndex=workerColumns['POSITION'];
+    let position='Position not found in personnel list';
+    if(workerNameIndex!==undefined&&workerPositionIndex!==undefined){
+      const workers=(workerData.rows||[]).map(row=>({name:String(row[workerNameIndex]||'').trim(),key:normalize(row[workerNameIndex]),position:String(row[workerPositionIndex]||'').trim()})).filter(row=>row.key&&row.position);
+      let matches=workers.filter(row=>row.key===leaderKey);
+      if(!matches.length){matches=workers.filter(row=>leaderKey.startsWith(row.key+' ')||row.key.startsWith(leaderKey+' '));const maxLength=Math.max(0,...matches.map(row=>row.key.length));matches=matches.filter(row=>row.key.length===maxLength);}
+      const distinctPositions=[...new Set(matches.map(row=>row.position))];
+      if(distinctPositions.length===1)position=distinctPositions[0];
+    }
+    if(positionEl)positionEl.textContent=position.toUpperCase();
+    const entries=[...leader.categories.entries()].sort((a,b)=>b[1]-a[1]||a[0].localeCompare(b[0]));
+    const categorySum=entries.reduce((sum,entry)=>sum+entry[1],0);
+    categoriesEl.innerHTML=entries.map(([category,count])=>'<div class="overall-warning-category"><span class="overall-warning-category-name">'+escapeHtml(category)+'</span><span class="overall-warning-category-count">'+count.toLocaleString()+'</span></div>').join('');
+    if(categorySum!==leader.count)console.error('Overall top warning issuer category totals do not match issuer total.',{issuer:displayName,issuerTotal:leader.count,categorySum});
+    const tied=ranked.filter(entry=>entry[1].count===leader.count);
+    if(tieEl)tieEl.textContent=tied.length>1?'Tie at '+leader.count.toLocaleString()+'. Displaying '+displayName+' by alphabetical tie-break.':'';
+  }
+  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',render,{once:true});else render();
+})();
+</script>
 </body></html>
