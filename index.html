@@ -2188,41 +2188,75 @@ function escapeHtml(s){return String(s??'').replace(/[&<>'"]/g,m=>({'&':'&amp;',
   const root=document.getElementById('weatherAmbient');
   if(!root)return;
   const layers={sun:root.querySelector('.ambient-sun'),rain:root.querySelector('.rain-layer'),rainGlow:root.querySelector('.rain-glow'),lightning:root.querySelector('.lightning-layer'),snow:root.querySelector('.snow-layer'),wind:root.querySelector('.wind-layer'),dust:root.querySelector('.dust-haze'),particles:root.querySelector('.dust-particles'),cloud:root.querySelector('.cloud-haze'),fog:root.querySelector('.fog-layer'),night:root.querySelector('.night-haze')};
-  const DUST_STORM_THRESHOLD=50; // µg/m³: elevated Open-Meteo dust, not a guessed weather code.
+  const DUST_VISUAL_THRESHOLD=50;
+  const codeMap={
+    0:{key:'sunny',label:'Sunny',icon:'☀️'},1:{key:'sunny',label:'Sunny',icon:'🌤️'},
+    2:{key:'partly-cloudy',label:'Partly Cloudy',icon:'⛅'},3:{key:'overcast',label:'Overcast',icon:'☁️'},
+    45:{key:'fog',label:'Foggy',icon:'🌫️'},48:{key:'fog',label:'Foggy',icon:'🌫️'},
+    51:{key:'drizzle',label:'Drizzle',icon:'🌦️'},53:{key:'drizzle',label:'Drizzle',icon:'🌦️'},55:{key:'drizzle',label:'Drizzle',icon:'🌧️'},56:{key:'drizzle',label:'Drizzle',icon:'🌧️'},57:{key:'drizzle',label:'Drizzle',icon:'🌧️'},
+    61:{key:'rain',label:'Rain',icon:'🌧️'},63:{key:'rain',label:'Rain',icon:'🌧️'},65:{key:'heavy-rain',label:'Heavy Rain',icon:'🌧️'},66:{key:'rain',label:'Rain',icon:'🌧️'},67:{key:'heavy-rain',label:'Heavy Rain',icon:'🌧️'},
+    71:{key:'snow',label:'Snow',icon:'🌨️'},73:{key:'snow',label:'Snow',icon:'🌨️'},75:{key:'snow',label:'Snow',icon:'❄️'},77:{key:'snow',label:'Snow',icon:'🌨️'},
+    80:{key:'rain',label:'Rain Showers',icon:'🌦️'},81:{key:'rain',label:'Rain Showers',icon:'🌧️'},82:{key:'heavy-rain',label:'Heavy Rain',icon:'⛈️'},85:{key:'snow',label:'Snow Showers',icon:'🌨️'},86:{key:'snow',label:'Snow Showers',icon:'❄️'},
+    95:{key:'thunderstorm',label:'Thunderstorm',icon:'⛈️'},96:{key:'thunderstorm',label:'Thunderstorm',icon:'⛈️'},97:{key:'thunderstorm',label:'Thunderstorm',icon:'⛈️'},99:{key:'thunderstorm',label:'Thunderstorm',icon:'⛈️'}
+  };
+  let lastUnknown='';
   function validNumber(value){return value!==null&&value!==undefined&&value!==''&&Number.isFinite(Number(value))?Number(value):NaN;}
+  function normalizeCondition(code,description,dust){
+    const n=validNumber(code);
+    if(Number.isInteger(n)&&codeMap[n])return {...codeMap[n],code:n};
+    const text=String(description||'').trim().toLowerCase().replace(/[_-]+/g,' ');
+    let found=null;
+    if(/\bsandstorm\b/.test(text))found={key:'sandstorm',label:'Sandstorm',icon:'🌪️',strength:.98};
+    else if(/\bdust\s+storm\b/.test(text))found={key:'dust-storm',label:'Dust Storm',icon:'🌪️',strength:.98};
+    else if(/\bblowing\s+dust\b/.test(text))found={key:'blowing-dust',label:'Blowing Dust',icon:'🌫️',strength:.85};
+    else if(/\bblowing\s+sand\b/.test(text))found={key:'blowing-sand',label:'Blowing Sand',icon:'🌬️',strength:.78};
+    else if(/\bsand\b/.test(text))found={key:'sand',label:'Sand',icon:'🌬️',strength:.5};
+    else if(/\bdust\b/.test(text))found={key:'dust',label:'Dust',icon:'🌫️',strength:.62};
+    else if(/\b(thunderstorm|thunder|lightning)\b/.test(text))found={key:'thunderstorm',label:'Thunderstorm',icon:'⛈️'};
+    else if(/\b(heavy|violent)\s+(rain|shower)|\bheavy rain\b/.test(text))found={key:'heavy-rain',label:'Heavy Rain',icon:'🌧️'};
+    else if(/\b(rain|drizzle|showers?)\b/.test(text))found={key:'rain',label:'Rain',icon:'🌧️'};
+    else if(/\bmist\b/.test(text))found={key:'mist',label:'Mist',icon:'🌫️'};
+    else if(/\b(fog|rime)\b/.test(text))found={key:'fog',label:'Foggy',icon:'🌫️'};
+    else if(/\bpartly cloudy\b/.test(text))found={key:'partly-cloudy',label:'Partly Cloudy',icon:'⛅'};
+    else if(/\bovercast\b/.test(text))found={key:'overcast',label:'Overcast',icon:'☁️'};
+    else if(/\bcloudy\b/.test(text))found={key:'cloudy',label:'Cloudy',icon:'☁️'};
+    else if(/\b(clear|sunny|mainly clear)\b/.test(text))found={key:'sunny',label:'Sunny',icon:'☀️'};
+    if(found)return {...found,code:Number.isInteger(n)?n:null};
+    const dustValue=validNumber(dust);
+    if(Number.isFinite(dustValue)&&dustValue>=DUST_VISUAL_THRESHOLD)return {key:'dust',label:'Dust',icon:'🌫️',code:Number.isInteger(n)?n:null,strength:Math.min(1,Math.max(.35,dustValue/180))};
+    const fingerprint=String(Number.isInteger(n)?n:'?')+'|'+text;
+    if(fingerprint!==lastUnknown){console.warn('HSE weather condition not recognized; using neutral ambient mode.',{code:Number.isInteger(n)?n:null,description:String(description||'')});lastUnknown=fingerprint;}
+    return {key:'unknown',label:'Variable conditions',icon:'🌡️',code:Number.isInteger(n)?n:null};
+  }
   let gustTimer=null,gustEndTimer=null;
   const reduceMotion=!!(window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches);
   function stopDustGusts(){if(gustTimer!==null)clearTimeout(gustTimer);if(gustEndTimer!==null)clearTimeout(gustEndTimer);gustTimer=gustEndTimer=null;root.classList.remove('dust-gust');}
-  function scheduleDustGust(){if(reduceMotion||gustTimer!==null||root.dataset.mode!=='sandstorm')return;gustTimer=setTimeout(()=>{gustTimer=null;if(root.dataset.mode!=='sandstorm')return;root.classList.add('dust-gust');gustEndTimer=setTimeout(()=>{root.classList.remove('dust-gust');gustEndTimer=null;scheduleDustGust();},700+Math.random()*1300);},2500+Math.random()*7500);}
-  let latest={code:3,isDay:true,wind:NaN,visibility:NaN,dust:NaN};
+
+  let latest={condition:{key:'overcast'},isDay:true,wind:NaN};
+  const dustKeys=new Set(['sand','blowing-sand','dust','blowing-dust','sandstorm','dust-storm']);
   function applyMode(){
-    const {code,isDay,wind,visibility,dust}=latest,n=validNumber(code),w=validNumber(wind),d=validNumber(dust);
-    const daytime=isDay===true||isDay===1||isDay==='1';
-    const thunder=[95,96,99].includes(n),snow=[71,73,75,77,85,86].includes(n);
-    const heavyRain=[65,67,82].includes(n),rain=[51,53,55,56,57,61,63,65,66,67,80,81,82].includes(n);
-    const fog=[45,48].includes(n),partlyCloudy=n===2,overcast=n===3,cloudy=partlyCloudy||overcast,clear=[0,1].includes(n);
-    const dusty=Number.isFinite(d)&&d>=DUST_STORM_THRESHOLD&&!rain&&!thunder&&!snow;
-    const windy=Number.isFinite(w)&&w>=30;
+    const {condition,isDay,wind}=latest,key=condition.key,daytime=isDay===true||isDay===1||isDay==='1',dusty=dustKeys.has(key),windy=Number.isFinite(validNumber(wind))&&Number(wind)>=30;
     Object.values(layers).forEach(el=>{if(el)el.style.display='none';});
     root.classList.add('active');
-    if(dusty){if(layers.dust)layers.dust.style.display='block';if(layers.particles)layers.particles.style.display='block';root.style.setProperty('--hse-dust-strength',String(Math.min(1,Math.max(.35,d/180))));}
-    else if(thunder){if(layers.rain)layers.rain.style.display='block';if(layers.rainGlow)layers.rainGlow.style.display='block';if(layers.lightning)layers.lightning.style.display='block';if(layers.cloud)layers.cloud.style.display='block';}
-    else if(rain){if(layers.rain)layers.rain.style.display='block';if(layers.rainGlow)layers.rainGlow.style.display='block';}
-    else if(snow){if(layers.snow)layers.snow.style.display='block';if(layers.cloud)layers.cloud.style.display='block';}
-    else if(fog){if(layers.fog)layers.fog.style.display='block';}
-    else if(clear&&daytime){if(layers.sun)layers.sun.style.display='block';}
-    else if(cloudy||(!clear&&!rain&&!thunder&&!snow)){if(layers.cloud)layers.cloud.style.display='block';}
-    if(!daytime&&layers.night)layers.night.style.display='block';
-    if(windy&&!dusty&&!rain&&!snow&&!thunder&&!fog&&layers.wind)layers.wind.style.display='block';
-    const mode=dusty?'sandstorm':thunder?'thunderstorm':heavyRain?'heavy-rain':rain?'rain':snow?'snow':fog?(daytime?'fog':'night-fog'):partlyCloudy?(daytime?'partly-cloudy':'night-partly-cloudy'):overcast?(daytime?'overcast':'night-overcast'):clear?(daytime?'sunny':'night'):windy?'windy':'overcast';
-    root.dataset.mode=mode;
-    if(mode==='sandstorm')scheduleDustGust();else stopDustGusts();
-    return mode;
+    if(dusty){if(layers.dust)layers.dust.style.display='block';if(layers.particles)layers.particles.style.display='block';root.style.setProperty('--hse-dust-strength',String(condition.strength||.72));}
+    else if(key==='thunderstorm'){if(layers.rain)layers.rain.style.display='block';if(layers.rainGlow)layers.rainGlow.style.display='block';if(layers.lightning)layers.lightning.style.display='block';if(layers.cloud)layers.cloud.style.display='block';}
+    else if(key==='rain'||key==='heavy-rain'||key==='drizzle'){if(layers.rain)layers.rain.style.display='block';if(layers.rainGlow)layers.rainGlow.style.display='block';}
+    else if(key==='snow'){if(layers.snow)layers.snow.style.display='block';if(layers.cloud)layers.cloud.style.display='block';}
+    else if(key==='fog'||key==='mist'){if(layers.fog)layers.fog.style.display='block';}
+    else if(key==='sunny'){if(layers.sun)layers.sun.style.display='block';}
+    else if(key==='partly-cloudy'){if(layers.sun)layers.sun.style.display='block';if(layers.cloud)layers.cloud.style.display='block';}
+    else if(key==='cloudy'||key==='overcast'){if(layers.cloud)layers.cloud.style.display='block';}
+    if(!daytime&&key!=='unknown'&&layers.night)layers.night.style.display='block';
+    if(windy&&!dusty&&!['rain','heavy-rain','drizzle','snow','thunderstorm','fog','mist','unknown'].includes(key)&&layers.wind)layers.wind.style.display='block';
+    root.dataset.mode=key;
+    if(dusty)scheduleDustGusts();else stopDustGusts();
+    return condition;
   }
-  function setMode(code,isDay,wind,visibility){latest={...latest,code:code,isDay:isDay,wind:wind,visibility:visibility};return applyMode();}
-  function setDust(value){latest.dust=validNumber(value);return applyMode();}
-  window.HSEWeatherAmbient={setMode:setMode,setDust:setDust};
-  setMode(3,true,NaN,NaN);
+  function scheduleDustGusts(){if(reduceMotion||gustTimer!==null)return;gustTimer=setTimeout(()=>{gustTimer=null;if(!dustKeys.has(root.dataset.mode))return;root.classList.add('dust-gust');gustEndTimer=setTimeout(()=>{root.classList.remove('dust-gust');gustEndTimer=null;scheduleDustGusts();},700+Math.random()*1300);},2500+Math.random()*7500);}
+  function setCondition(condition,isDay,wind,visibility){latest={condition:condition&&condition.key?condition:{key:'unknown',label:'Variable conditions',icon:'🌡️'},isDay:isDay,wind:wind,visibility:visibility};return applyMode();}
+  function setMode(code,isDay,wind,visibility,dust){return setCondition(normalizeCondition(code,'',dust),isDay,wind,visibility);}
+  setCondition(normalizeCondition(3,''),true,NaN,NaN);
+  window.HSEWeatherAmbient={normalizeCondition:normalizeCondition,setCondition:setCondition,setMode:setMode};
 })();
 </script>
 <script id="live-weather-script">
@@ -2234,16 +2268,10 @@ function escapeHtml(s){return String(s??'').replace(/[&<>'"]/g,m=>({'&':'&amp;',
  const strip=document.getElementById('weatherStrip'),status=document.getElementById('weatherStatus');
  if(!status)return;
  const cards=strip?[...strip.querySelectorAll('.weather-item')]:[];
- function icon(code){
-  const map={0:'☀️',1:'🌤️',2:'⛅',3:'☁️',45:'🌫️',48:'🌫️',51:'🌦️',53:'🌦️',55:'🌧️',56:'🌧️',57:'🌧️',61:'🌧️',63:'🌧️',65:'🌧️',66:'🌧️',67:'🌧️',71:'🌨️',73:'🌨️',75:'❄️',77:'🌨️',80:'🌦️',81:'🌧️',82:'⛈️',85:'🌨️',86:'❄️',95:'⛈️',96:'⛈️',99:'⛈️'};
-  return map[code]||'🌤️';
- }
- function description(code){
-  if(code===0)return 'Clear sky'; if(code===1)return 'Mainly clear'; if(code===2)return 'Partly cloudy'; if(code===3)return 'Overcast';
-  if([45,48].includes(code))return 'Foggy'; if([51,53,55,56,57].includes(code))return 'Drizzle';
-  if([61,63,65,66,67].includes(code))return 'Rain'; if([71,73,75,77,85,86].includes(code))return 'Snow';
-  if([80,81,82].includes(code))return 'Rain showers'; if([95,96,99].includes(code))return 'Thunderstorm'; return 'Variable conditions';
- }
+ let latestDust=NaN,latestWeatherSnapshot=null,latestWeatherOffline=false;
+ function conditionFrom(code,text,dust){return window.HSEWeatherAmbient?window.HSEWeatherAmbient.normalizeCondition(code,text,dust):{key:'unknown',label:'Variable conditions',icon:'🌡️'};}
+ function icon(code){return conditionFrom(code,'',NaN).icon;}
+ function description(code){return conditionFrom(code,'',NaN).label;}
  function weekday(d){return new Date(d+'T12:00:00').toLocaleDateString('en-US',{weekday:'long'}).toUpperCase();}
  function dateLabel(d,opts){return new Date(d+'T12:00:00').toLocaleDateString('en-US',opts||{month:'short',day:'numeric'});}
  function clock(s){if(!s)return '--:--';let d=new Date(s);return Number.isNaN(d.getTime())?String(s).slice(-5):d.toLocaleTimeString('en-US',{hour:'2-digit',minute:'2-digit',hour12:true});}
@@ -2251,23 +2279,23 @@ function escapeHtml(s){return String(s??'').replace(/[&<>'"]/g,m=>({'&':'&amp;',
  function setText(id,value){const el=document.getElementById(id);if(el)el.textContent=value;}
  function render(data,offline){
   if(!data||!data.daily||!Array.isArray(data.daily.time))return;
+  latestWeatherSnapshot=data;latestWeatherOffline=offline;
   const d=data.daily,c=data.current||{},todayIndex=0;
   const max=d.temperature_2m_max?.[todayIndex],min=d.temperature_2m_min?.[todayIndex],code=d.weather_code?.[todayIndex];
   const currentTemp=Number.isFinite(c.temperature_2m)?Math.round(c.temperature_2m):Math.round(max);
-  if(window.HSEWeatherAmbient){
-   const ambientCode=c.weather_code!=null&&Number.isFinite(Number(c.weather_code))?Number(c.weather_code):Number(code);
-   const sunrise=d.sunrise?.[todayIndex],sunset=d.sunset?.[todayIndex];
-   const now=new Date();
-   const dayFallback= sunrise&&sunset ? (now>=new Date(sunrise)&&now<new Date(sunset)) : (now.getHours()>=6&&now.getHours()<18);
-   const ambientIsDay=c.is_day!=null&&Number.isFinite(Number(c.is_day))?Number(c.is_day)===1:dayFallback;
-   if(Number.isFinite(ambientCode)) window.HSEWeatherAmbient.setMode(ambientCode,ambientIsDay,c.wind_speed_10m,d.visibility?.[todayIndex]??c.visibility);
-  }
+  const currentWeatherCode=c.weather_code!=null&&Number.isFinite(Number(c.weather_code))?Number(c.weather_code):Number(code);
+  const conditionText=c.weather_description??c.condition??c.description??d.weather_description?.[todayIndex]??'';
+  const condition=conditionFrom(currentWeatherCode,conditionText,latestDust);
+  const sunrise=d.sunrise?.[todayIndex],sunset=d.sunset?.[todayIndex],now=new Date();
+  const dayFallback=sunrise&&sunset?(now>=new Date(sunrise)&&now<new Date(sunset)):(now.getHours()>=6&&now.getHours()<18);
+  const ambientIsDay=c.is_day!=null&&Number.isFinite(Number(c.is_day))?Number(c.is_day)===1:dayFallback;
+  if(window.HSEWeatherAmbient)window.HSEWeatherAmbient.setCondition(condition,ambientIsDay,c.wind_speed_10m,d.visibility?.[todayIndex]??c.visibility);
   setText('todayDate',dateLabel(d.time[0],{weekday:'long',month:'long',day:'numeric'}));
   setText('todayTemp',(Number.isFinite(currentTemp)?currentTemp:'--')+'°C');
-  setText('todayCondition',description(Number.isFinite(c.weather_code)?c.weather_code:code));
+  setText('todayCondition',condition.label);
   setText('todayRange','High '+(Number.isFinite(max)?Math.round(max):'--')+'°C  /  Low '+(Number.isFinite(min)?Math.round(min):'--')+'°C');
   setText('todaySummary','Jafurah Gas Plant • '+(Number.isFinite(d.precipitation_probability_max?.[0])?Math.round(d.precipitation_probability_max[0])+'% chance of precipitation':'Daily weather outlook')+' • Maximum UV '+(Number.isFinite(d.uv_index_max?.[0])?Math.round(d.uv_index_max[0]*10)/10:'--'));
-  const ti=document.getElementById('todayIcon');if(ti)ti.textContent=icon(Number.isFinite(c.weather_code)?c.weather_code:code);
+  const ti=document.getElementById('todayIcon');if(ti){ti.textContent=condition.icon;ti.setAttribute('aria-label',condition.label);}
   const humidity=Number.isFinite(c.relative_humidity_2m)?Math.round(c.relative_humidity_2m):d.relative_humidity_2m_mean?.[0];
   const wind=Number.isFinite(c.wind_speed_10m)?Math.round(c.wind_speed_10m):d.wind_speed_10m_max?.[0];
   setText('todayHumidity',Number.isFinite(humidity)?Math.round(humidity)+'%':'--%');
@@ -2295,14 +2323,13 @@ function escapeHtml(s){return String(s??'').replace(/[&<>'"]/g,m=>({'&':'&amp;',
  function save(data){try{localStorage.setItem(STORAGE_KEY,JSON.stringify(data));}catch(e){}}
  function load(){try{const x=JSON.parse(localStorage.getItem(STORAGE_KEY)||'null');if(x){render(x,true);return true;}}catch(e){}return false;}
  async function fetchDust(){
-  if(!window.HSEWeatherAmbient)return;
   try{
    const url=AIR_QUALITY_API+'?latitude=25.495&longitude=49.8773&current=dust&timezone=auto';
    const res=await fetch(url,{cache:'no-store',mode:'cors'});if(!res.ok)throw new Error('HTTP '+res.status);
-   const data=await res.json(),dust=Number(data.current?.dust);
-   if(!Number.isFinite(dust))throw new Error('Missing air-quality dust value');
-   window.HSEWeatherAmbient.setDust(dust);
-  }catch(err){window.HSEWeatherAmbient.setDust(NaN);}
+   const data=await res.json(),rawDust=data.current?.dust;
+   latestDust=rawDust!==null&&rawDust!==undefined&&Number.isFinite(Number(rawDust))?Number(rawDust):NaN;
+  }catch(err){latestDust=NaN;}
+  if(latestWeatherSnapshot)render(latestWeatherSnapshot,latestWeatherOffline);
  }
  async function fetchWeather(){
   try{
