@@ -657,12 +657,18 @@ body{padding-bottom:calc(76px + env(safe-area-inset-bottom, 0px));}
 #weatherAmbient .snow-layer{inset:-10%;background-image:radial-gradient(circle,rgba(255,255,255,.95) 0 2px,transparent 3px),radial-gradient(circle,rgba(255,255,255,.8) 0 1.5px,transparent 2.5px),radial-gradient(circle,rgba(255,255,255,.72) 0 1px,transparent 2px);background-size:95px 110px,145px 160px,65px 85px;background-position:0 0,35px 50px,18px 28px;animation:hseSnowFall 8s linear infinite;opacity:.82}
 #weatherAmbient .wind-layer{background:repeating-linear-gradient(165deg,transparent 0 42px,rgba(255,255,255,.18) 43px,transparent 45px 86px);animation:hseWindSweep 2.8s linear infinite;opacity:.6}
 /* Sand/dust storm uses the live air-quality dust measurement; its tint remains translucent. */
+/* Sandstorm: continuous fine grains, soft depth layers, streaks, and restrained warm haze. */
 #weatherAmbient .dust-haze{inset:-12%;background:linear-gradient(180deg,rgba(177,126,68,.10),rgba(171,119,59,.22) 48%,rgba(125,81,39,.18)),radial-gradient(ellipse at 46% 55%,rgba(226,183,124,.12),rgba(157,104,52,.21) 62%,rgba(111,71,35,.26));opacity:calc(.58 * var(--hse-dust-strength,1));animation:hseDustDrift 12s ease-in-out infinite alternate}
 #weatherAmbient .dust-haze:before{content:"";position:absolute;inset:-8%;background:radial-gradient(ellipse at 18% 58%,rgba(232,194,143,.22),transparent 45%),radial-gradient(ellipse at 78% 38%,rgba(205,157,101,.24),transparent 52%),radial-gradient(ellipse at 52% 84%,rgba(179,126,69,.16),transparent 48%);filter:blur(20px);animation:hseDustSwirl 28s ease-in-out infinite alternate;opacity:.78}
 #weatherAmbient .dust-haze:after{content:"";position:absolute;inset:0;background:repeating-linear-gradient(2deg,transparent 0 82px,rgba(246,216,176,.13) 84px,transparent 87px 148px);mask-image:linear-gradient(90deg,transparent,black 14%,black 88%,transparent);animation:hseDustStreak 9s linear infinite;opacity:.65}
-#weatherAmbient .dust-particles{background-image:radial-gradient(circle,rgba(255,222,168,.88) 0 1.4px,transparent 2.2px),radial-gradient(circle,rgba(210,157,91,.76) 0 1.7px,transparent 2.5px),radial-gradient(circle,rgba(255,232,193,.62) 0 1px,transparent 1.8px);background-size:53px 47px,91px 79px,137px 109px;background-position:0 0,17px 29px,43px 11px;animation:hseDustMove 4.2s linear infinite;opacity:calc(.76 * var(--hse-dust-strength,1))}
-#weatherAmbient .dust-particles:before,#weatherAmbient .dust-particles:after{content:"";position:absolute;inset:0;background-image:radial-gradient(circle,rgba(255,231,195,.62) 0 1px,transparent 1.9px),radial-gradient(circle,rgba(201,145,82,.55) 0 1.4px,transparent 2.1px);background-size:97px 83px,61px 109px;background-position:22px 11px,8px 47px;animation:hseDustLayerMove 7.5s linear infinite;opacity:.78}
-#weatherAmbient .dust-particles:after{background-size:143px 127px,79px 137px;background-position:61px 31px,27px 79px;animation-duration:12s;animation-direction:reverse;opacity:.6}
+#weatherAmbient .dust-particles{background-image:radial-gradient(circle,rgba(255,235,207,.78) 0 .65px,transparent 1.1px),radial-gradient(circle,rgba(216,177,133,.68) 0 .85px,transparent 1.35px),repeating-linear-gradient(2deg,transparent 0 24px,rgba(250,226,193,.10) 25px,transparent 27px 78px);background-size:19px 23px,31px 37px,240px 190px;background-position:0 0,13px 9px,0 0;animation:hseDustForeground 2.4s linear infinite;opacity:calc(.68 * var(--hse-dust-strength,1))}
+#weatherAmbient .dust-particles:before,#weatherAmbient .dust-particles:after{content:"";position:absolute;inset:0;background-image:radial-gradient(circle,rgba(250,225,190,.57) 0 1px,transparent 1.8px),radial-gradient(circle,rgba(199,157,111,.47) 0 1.25px,transparent 2px);background-size:43px 37px,67px 59px;background-position:21px 11px,8px 47px;animation:hseDustMid 6.8s linear infinite;opacity:.68}
+#weatherAmbient .dust-particles:after{background-image:radial-gradient(ellipse,rgba(231,197,160,.35) 0 1.4px,transparent 3.2px),radial-gradient(ellipse,rgba(204,169,133,.30) 0 2px,transparent 4px);background-size:89px 77px,137px 113px;background-position:61px 31px,27px 79px;filter:blur(1px);animation:hseDustBackground 13s ease-in-out infinite alternate;opacity:.52}
+#weatherAmbient.dust-gust .dust-particles{animation-duration:.72s}
+#weatherAmbient.dust-gust .dust-particles:before{animation-duration:2.2s}
+#weatherAmbient.dust-gust .dust-particles:after{animation-duration:5.8s}
+#weatherAmbient.dust-gust .dust-haze:before{animation-duration:15s}
+#weatherAmbient.dust-gust .dust-haze:after{animation-duration:3.2s}
 #weatherAmbient .cloud-haze{inset:0;background:linear-gradient(180deg,rgba(120,140,157,.12),rgba(78,99,117,.035) 45%,transparent 68%);animation:hseCloudPulse 8s ease-in-out infinite;}
 #weatherAmbient .cloud-haze:before,#weatherAmbient .cloud-haze:after{content:"";position:absolute;left:-16%;right:-16%;top:-9vh;height:48vh;background:radial-gradient(ellipse 17% 25% at 12% 34%,rgba(250,253,255,.70),transparent 74%),radial-gradient(ellipse 20% 31% at 34% 21%,rgba(247,251,255,.64),transparent 75%),radial-gradient(ellipse 16% 27% at 56% 35%,rgba(255,255,255,.61),transparent 76%),radial-gradient(ellipse 21% 32% at 79% 23%,rgba(247,251,255,.66),transparent 75%),radial-gradient(ellipse 15% 24% at 96% 38%,rgba(250,253,255,.62),transparent 74%);filter:blur(10px);animation:hseCloudDrift 52s linear infinite alternate}
 #weatherAmbient .cloud-haze:after{top:-14vh;height:52vh;opacity:.65;transform:translateX(7%);animation-duration:70s;animation-direction:alternate-reverse;filter:blur(14px)}
@@ -689,8 +695,9 @@ body{padding-bottom:calc(76px + env(safe-area-inset-bottom, 0px));}
 @keyframes hseSunPulse{0%,100%{transform:scale(.97);opacity:.83}50%{transform:scale(1.03);opacity:1}}
 @keyframes hseRainFall{to{background-position:-42px 112px,-61px 190px}}
 @keyframes hseDustDrift{0%{transform:translateX(-2%)}100%{transform:translateX(3%)}}
-@keyframes hseDustMove{to{background-position:130px 20px,-110px 95px,90px -70px}}
-@keyframes hseDustLayerMove{to{background-position:180px 8px,-150px 15px}}
+@keyframes hseDustForeground{to{background-position:220px 3px,-165px 12px,240px 0}}
+@keyframes hseDustMid{to{background-position:240px 12px,-180px 22px}}
+@keyframes hseDustBackground{0%{background-position:61px 31px,27px 79px;transform:translateX(-1%)}100%{background-position:210px 42px,-130px 98px;transform:translateX(2%)}}
 @keyframes hseDustSwirl{from{transform:translate3d(-2%,1%,0) rotate(-1deg)}to{transform:translate3d(2%,-1%,0) rotate(1deg)}}
 @keyframes hseDustStreak{to{background-position:220px 0}}
 @keyframes hseCloudPulse{0%,100%{opacity:.65}50%{opacity:1}}
@@ -2184,6 +2191,10 @@ function escapeHtml(s){return String(s??'').replace(/[&<>'"]/g,m=>({'&':'&amp;',
   const layers={sun:root.querySelector('.ambient-sun'),rain:root.querySelector('.rain-layer'),rainGlow:root.querySelector('.rain-glow'),lightning:root.querySelector('.lightning-layer'),snow:root.querySelector('.snow-layer'),wind:root.querySelector('.wind-layer'),dust:root.querySelector('.dust-haze'),particles:root.querySelector('.dust-particles'),cloud:root.querySelector('.cloud-haze'),fog:root.querySelector('.fog-layer'),night:root.querySelector('.night-haze')};
   const DUST_STORM_THRESHOLD=50; // µg/m³: elevated Open-Meteo dust, not a guessed weather code.
   function validNumber(value){return value!==null&&value!==undefined&&value!==''&&Number.isFinite(Number(value))?Number(value):NaN;}
+  let gustTimer=null,gustEndTimer=null;
+  const reduceMotion=!!(window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+  function stopDustGusts(){if(gustTimer!==null)clearTimeout(gustTimer);if(gustEndTimer!==null)clearTimeout(gustEndTimer);gustTimer=gustEndTimer=null;root.classList.remove('dust-gust');}
+  function scheduleDustGust(){if(reduceMotion||gustTimer!==null||root.dataset.mode!=='sandstorm')return;gustTimer=setTimeout(()=>{gustTimer=null;if(root.dataset.mode!=='sandstorm')return;root.classList.add('dust-gust');gustEndTimer=setTimeout(()=>{root.classList.remove('dust-gust');gustEndTimer=null;scheduleDustGust();},700+Math.random()*1300);},2500+Math.random()*7500);}
   let latest={code:3,isDay:true,wind:NaN,visibility:NaN,dust:NaN};
   function applyMode(){
     const {code,isDay,wind,visibility,dust}=latest,n=validNumber(code),w=validNumber(wind),d=validNumber(dust);
@@ -2206,6 +2217,7 @@ function escapeHtml(s){return String(s??'').replace(/[&<>'"]/g,m=>({'&':'&amp;',
     if(windy&&!dusty&&!rain&&!snow&&!thunder&&!fog&&layers.wind)layers.wind.style.display='block';
     const mode=dusty?'sandstorm':thunder?'thunderstorm':heavyRain?'heavy-rain':rain?'rain':snow?'snow':fog?(daytime?'fog':'night-fog'):partlyCloudy?(daytime?'partly-cloudy':'night-partly-cloudy'):overcast?(daytime?'overcast':'night-overcast'):clear?(daytime?'sunny':'night'):windy?'windy':'overcast';
     root.dataset.mode=mode;
+    if(mode==='sandstorm')scheduleDustGust();else stopDustGusts();
     return mode;
   }
   function setMode(code,isDay,wind,visibility){latest={...latest,code:code,isDay:isDay,wind:wind,visibility:visibility};return applyMode();}
