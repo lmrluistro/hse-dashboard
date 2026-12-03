@@ -1347,6 +1347,85 @@ html{scroll-behavior:smooth;scroll-padding-top:20px;overflow-x:clip}body{min-wid
   #weatherSection .weather-below-inner{width:100%!important;}
 }
 </style>
+
+<style id="final-weather-dashboard-spacing-fix">
+/* Remove excess vertical space below the weather card and keep dashboard content in normal flow. */
+#weatherSection{
+  display:block!important; height:auto!important; min-height:0!important;
+  margin:0!important; padding-top:8px!important; padding-bottom:0!important;
+  overflow:visible!important;
+}
+#weatherSection .weather-below-inner{
+  height:auto!important; min-height:0!important; margin-bottom:0!important;
+  padding-bottom:0!important; align-content:start!important;
+}
+#weatherSection .weather-dashboard-layout{
+  height:auto!important; min-height:0!important;
+  align-content:start!important; align-items:start!important;
+  margin-bottom:0!important; padding-bottom:0!important;
+}
+#weatherSection .today-weather-card{height:auto!important; min-height:0!important;}
+#dashboardTop{margin-top:0!important; padding-top:clamp(10px,1vw,18px)!important;}
+@media(max-width:850px){
+  #weatherSection{padding:8px 12px 0!important;}
+  #dashboardTop{padding-top:10px!important;}
+}
+</style>
+
+<style id="hse-collapse-weather-to-dashboard-gap">
+/* FIX: weather section was retaining excess grid height on desktop.
+   Keep the weather content in normal flow and let the KPI row follow it immediately. */
+#weatherSection,
+.weather-below-header{
+  display:block!important;
+  height:auto!important;
+  min-height:0!important;
+  max-height:none!important;
+  margin-top:0!important;
+  margin-bottom:0!important;
+  padding-top:8px!important;
+  padding-bottom:0!important;
+  overflow:visible!important;
+  box-sizing:border-box!important;
+}
+#weatherSection .weather-below-inner{
+  display:block!important;
+  height:auto!important;
+  min-height:0!important;
+  max-height:none!important;
+  margin-top:0!important;
+  margin-bottom:0!important;
+  padding-top:0!important;
+  padding-bottom:0!important;
+}
+#weatherSection .weather-dashboard-layout{
+  display:block!important;
+  height:auto!important;
+  min-height:0!important;
+  max-height:none!important;
+  margin:0!important;
+  padding:0!important;
+}
+#weatherSection .today-weather-card,
+#weatherSection #todayWeather{
+  display:flex!important;
+  height:auto!important;
+  min-height:0!important;
+  max-height:none!important;
+  margin:0!important;
+  align-self:auto!important;
+}
+#weatherSection .weather-status{
+  margin:5px 0 0!important;
+}
+#hseNav{position:fixed!important;top:0!important;bottom:0!important;}
+#dashboardTop{
+  position:relative!important;
+  margin-top:0!important;
+  padding-top:10px!important;
+}
+</style>
+
 </head><body>
 <div id="weatherAmbient" aria-hidden="true">
   <div class="ambient-sun"></div>
