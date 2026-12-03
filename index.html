@@ -1281,6 +1281,38 @@ html{scroll-behavior:smooth;scroll-padding-top:20px;overflow-x:clip}body{min-wid
 #topStopIssuerCard .stop-issuer-divider{display:none;}
 @media(max-width:600px){#topStopIssuerCard .stop-top5-wrap{grid-template-columns:1fr;}#topStopIssuerCard .stop-half + .stop-half{border-left:0;border-top:1px solid rgba(35,65,80,.22);padding:12px 0 0;}}
 </style>
+
+<style id="icom-panel-width-and-column-fix">
+/* ICOM RADIO PANEL — wider layout with separate number, name and position columns */
+.icom-panel{
+  width:540px;
+  right:-540px;
+  max-width:100vw;
+  box-sizing:border-box;
+}
+.icom-panel.open + .icom-tab{right:540px}
+.icom-row{
+  grid-template-columns:58px minmax(0,1.25fr) minmax(0,1fr);
+  gap:10px;
+}
+.icom-name,.icom-position{
+  min-width:0;
+  overflow-wrap:anywhere;
+  word-break:normal;
+}
+@media(max-width:600px){
+  .icom-panel{width:100vw;right:-100vw}
+  .icom-panel.open + .icom-tab{right:100vw}
+  .icom-row{
+    grid-template-columns:48px minmax(0,1.15fr) minmax(0,1fr);
+    gap:8px;
+    padding:12px 10px;
+  }
+  .icom-name{font-size:13px;line-height:1.25}
+  .icom-position{grid-column:auto;font-size:11px;line-height:1.25}
+}
+</style>
+
 </head><body>
 <div id="weatherAmbient" aria-hidden="true">
   <div class="ambient-sun"></div>
