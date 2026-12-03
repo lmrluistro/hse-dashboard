@@ -642,7 +642,7 @@ body{padding-bottom:calc(76px + env(safe-area-inset-bottom, 0px));}
 </style>
 <style id="hse-weather-ambient">
 /* HSE WEATHER AMBIENT — full-screen foreground weather atmosphere; pointer-events remain disabled so dashboard controls stay usable. */
-#weatherAmbient{position:fixed;inset:0;z-index:0;pointer-events:none;overflow:hidden;opacity:0;transition:opacity 1.2s ease;background:transparent;isolation:isolate}
+#weatherAmbient{position:fixed;inset:0;z-index:2147483000;pointer-events:none;overflow:hidden;opacity:0;transition:opacity 1.2s ease;background:transparent;isolation:isolate}
 #weatherAmbient.active{opacity:1}
 #weatherAmbient .ambient-sun{position:absolute;width:min(55vw,620px);height:min(55vw,620px);right:-10vw;top:-18vw;border-radius:50%;background:radial-gradient(circle,rgba(255,246,174,.82) 0%,rgba(255,221,91,.34) 18%,rgba(255,190,40,.13) 42%,transparent 70%);filter:blur(2px);animation:hseSunPulse 5s ease-in-out infinite}
 #weatherAmbient .ambient-sun:before,#weatherAmbient .ambient-sun:after{content:"";position:absolute;inset:-45%;background:conic-gradient(from 0deg,transparent 0 8%,rgba(255,230,112,.12) 10%,transparent 13% 23%,rgba(255,236,147,.16) 25%,transparent 28% 41%,rgba(255,220,89,.12) 44%,transparent 47% 63%,rgba(255,240,160,.14) 66%,transparent 69% 84%,rgba(255,220,89,.12) 87%,transparent 90%);mask-image:radial-gradient(circle,black 0 35%,transparent 70%);animation:hseSunRotate 28s linear infinite}
@@ -1310,119 +1310,6 @@ html{scroll-behavior:smooth;scroll-padding-top:20px;overflow-x:clip}body{min-wid
   }
   .icom-name{font-size:13px;line-height:1.25}
   .icom-position{grid-column:auto;font-size:11px;line-height:1.25}
-}
-</style>
-
-
-<style id="weather-ambient-and-alignment-final-fix">
-/* Weather atmosphere sits above the page background but below dashboard content. */
-#weatherAmbient{z-index:0!important;pointer-events:none!important;}
-.header,.weather-below-header,.wrap,#hseNav,.contacts-panel,.icom-panel{position:relative;}
-.header,.weather-below-header,.wrap{z-index:1;}
-.header{z-index:2;}
-#hseNav,.contacts-panel,.icom-panel{z-index:1000;}
-/* Match the Jafurah weather section's content edges to the dashboard .wrap content edges. */
-#weatherSection{
-  width:min(100%,1900px)!important;max-width:1900px!important;
-  margin-left:auto!important;margin-right:auto!important;
-  padding-left:calc(var(--hse-rail) + var(--hse-gutter))!important;
-  padding-right:var(--hse-gutter)!important;
-  box-sizing:border-box!important;
-}
-#weatherSection .weather-below-inner{
-  width:100%!important;max-width:none!important;min-width:0!important;
-  margin:0!important;padding:0!important;box-sizing:border-box!important;
-  align-items:stretch!important;
-}
-#weatherSection .jafurah-weather-title{
-  width:100%!important;margin:0 0 12px!important;
-  box-sizing:border-box!important;text-align:center!important;
-}
-#weatherSection .weather-dashboard-layout{width:100%!important;max-width:none!important;min-width:0!important;box-sizing:border-box!important;}
-@media(max-width:850px){
-  #weatherSection{--hse-rail:0px;padding-left:var(--hse-gutter)!important;padding-right:var(--hse-gutter)!important;}
-}
-@media(max-width:700px){
-  #weatherSection{width:100%!important;padding-left:12px!important;padding-right:12px!important;}
-  #weatherSection .weather-below-inner{width:100%!important;}
-}
-</style>
-
-<style id="final-weather-dashboard-spacing-fix">
-/* Remove excess vertical space below the weather card and keep dashboard content in normal flow. */
-#weatherSection{
-  display:block!important; height:auto!important; min-height:0!important;
-  margin:0!important; padding-top:8px!important; padding-bottom:0!important;
-  overflow:visible!important;
-}
-#weatherSection .weather-below-inner{
-  height:auto!important; min-height:0!important; margin-bottom:0!important;
-  padding-bottom:0!important; align-content:start!important;
-}
-#weatherSection .weather-dashboard-layout{
-  height:auto!important; min-height:0!important;
-  align-content:start!important; align-items:start!important;
-  margin-bottom:0!important; padding-bottom:0!important;
-}
-#weatherSection .today-weather-card{height:auto!important; min-height:0!important;}
-#dashboardTop{margin-top:0!important; padding-top:clamp(10px,1vw,18px)!important;}
-@media(max-width:850px){
-  #weatherSection{padding:8px 12px 0!important;}
-  #dashboardTop{padding-top:10px!important;}
-}
-</style>
-
-<style id="hse-collapse-weather-to-dashboard-gap">
-/* FIX: weather section was retaining excess grid height on desktop.
-   Keep the weather content in normal flow and let the KPI row follow it immediately. */
-#weatherSection,
-.weather-below-header{
-  display:block!important;
-  height:auto!important;
-  min-height:0!important;
-  max-height:none!important;
-  margin-top:0!important;
-  margin-bottom:0!important;
-  padding-top:8px!important;
-  padding-bottom:0!important;
-  overflow:visible!important;
-  box-sizing:border-box!important;
-}
-#weatherSection .weather-below-inner{
-  display:block!important;
-  height:auto!important;
-  min-height:0!important;
-  max-height:none!important;
-  margin-top:0!important;
-  margin-bottom:0!important;
-  padding-top:0!important;
-  padding-bottom:0!important;
-}
-#weatherSection .weather-dashboard-layout{
-  display:block!important;
-  height:auto!important;
-  min-height:0!important;
-  max-height:none!important;
-  margin:0!important;
-  padding:0!important;
-}
-#weatherSection .today-weather-card,
-#weatherSection #todayWeather{
-  display:flex!important;
-  height:auto!important;
-  min-height:0!important;
-  max-height:none!important;
-  margin:0!important;
-  align-self:auto!important;
-}
-#weatherSection .weather-status{
-  margin:5px 0 0!important;
-}
-#hseNav{position:fixed!important;top:0!important;bottom:0!important;}
-#dashboardTop{
-  position:relative!important;
-  margin-top:0!important;
-  padding-top:10px!important;
 }
 </style>
 
@@ -2423,7 +2310,7 @@ function escapeHtml(s){return String(s??'').replace(/[&<>'"]/g,m=>({'&':'&amp;',
   if(!root)return;
   const layers={sun:root.querySelector('.ambient-sun'),rain:root.querySelector('.rain-layer'),rainGlow:root.querySelector('.rain-glow'),lightning:root.querySelector('.lightning-layer'),snow:root.querySelector('.snow-layer'),wind:root.querySelector('.wind-layer'),dust:root.querySelector('.dust-haze'),particles:root.querySelector('.dust-particles'),cloud:root.querySelector('.cloud-haze'),night:root.querySelector('.night-haze')};
   function setMode(code,isDay,wind,visibility){
-    const n=Number(code),w=Number(wind),v=(visibility===null||visibility===undefined||visibility==='')?NaN:Number(visibility);
+    const n=Number(code),w=Number(wind),v=Number(visibility);
     const thunder=[95,96,99].includes(n);
     const snow=[71,73,75,77,85,86].includes(n);
     const rain=[51,53,55,56,57,61,63,65,66,67,80,81,82].includes(n);
@@ -2432,15 +2319,14 @@ function escapeHtml(s){return String(s??'').replace(/[&<>'"]/g,m=>({'&':'&amp;',
     const windy=Number.isFinite(w)&&w>=30;
     Object.values(layers).forEach(el=>{if(el)el.style.display='none'});
     root.classList.add('active');
-    const show=(name)=>{if(layers[name])layers[name].style.display='block'};
-    if(dusty){show('dust');show('particles');}
-    else if(thunder){show('rain');show('rainGlow');show('lightning');}
-    else if(rain){show('rain');show('rainGlow');}
-    else if(snow){show('snow');show('cloud');}
-    else if(clear&&isDay){show('sun');}
-    else if(cloudy||fog){show('cloud');}
-    else if(!isDay){show('night');}
-    if(windy&&!dusty&&!rain&&!snow&&!thunder)show('wind');
+    if(dusty){layers.dust.style.display='block';layers.particles.style.display='block';}
+    else if(thunder){layers.rain.style.display='block';layers.rainGlow.style.display='block';layers.lightning.style.display='block';}
+    else if(rain){layers.rain.style.display='block';layers.rainGlow.style.display='block';}
+    else if(snow){layers.snow.style.display='block';layers.cloud.style.display='block';}
+    else if(clear&&isDay){layers.sun.style.display='block';}
+    else if(cloudy||fog){layers.cloud.style.display='block';}
+    else if(!isDay){layers.night.style.display='block';}
+    if(windy&&!dusty&&!rain&&!snow&&!thunder)layers.wind.style.display='block';
     root.dataset.mode=dusty?'dust':thunder?'thunderstorm':rain?'rain':snow?'snow':clear&&isDay?'sunny':fog?'fog':cloudy?'cloudy':windy?'windy':!isDay?'night':'neutral';
   }
   window.HSEWeatherAmbient={setMode:setMode};
@@ -2475,11 +2361,7 @@ function escapeHtml(s){return String(s??'').replace(/[&<>'"]/g,m=>({'&':'&amp;',
   const d=data.daily,c=data.current||{},todayIndex=0;
   const max=d.temperature_2m_max?.[todayIndex],min=d.temperature_2m_min?.[todayIndex],code=d.weather_code?.[todayIndex];
   const currentTemp=Number.isFinite(c.temperature_2m)?Math.round(c.temperature_2m):Math.round(max);
-  if(window.HSEWeatherAmbient){
-    const ambientCode=Number.isFinite(Number(c.weather_code))?Number(c.weather_code):Number(code);
-    const ambientIsDay=(c.is_day===0||c.is_day===1)?Number(c.is_day)===1:(new Date().getHours()>=6&&new Date().getHours()<18);
-    if(Number.isFinite(ambientCode))window.HSEWeatherAmbient.setMode(ambientCode,ambientIsDay,c.wind_speed_10m,c.visibility);
-  }
+  if(window.HSEWeatherAmbient && Number.isFinite(c.weather_code)){window.HSEWeatherAmbient.setMode(c.weather_code,Number(c.is_day)===1,c.wind_speed_10m,c.visibility); }
   setText('todayDate',dateLabel(d.time[0],{weekday:'long',month:'long',day:'numeric'}));
   setText('todayTemp',(Number.isFinite(currentTemp)?currentTemp:'--')+'°C');
   setText('todayCondition',description(Number.isFinite(c.weather_code)?c.weather_code:code));
