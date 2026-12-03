@@ -2223,6 +2223,19 @@ function escapeHtml(s){return String(s??'').replace(/[&<>'"]/g,m=>({'&':'&amp;',
   };
   let lastUnknown='';
   function validNumber(value){return value!==null&&value!==undefined&&value!==''&&Number.isFinite(Number(value))?Number(value):NaN;}
+  function isDaylight(sunrise,sunset,timeZone,apiIsDay,nowValue){
+    const rise=String(sunrise||'').match(/^(\d{4}-\d{2}-\d{2})[T ](\d{2}):(\d{2})/),set=String(sunset||'').match(/^(\d{4}-\d{2}-\d{2})[T ](\d{2}):(\d{2})/);
+    const apiFallback=apiIsDay!==null&&apiIsDay!==undefined&&Number.isFinite(Number(apiIsDay))?Number(apiIsDay)===1:false;
+    if(!rise||!set||!timeZone)return apiFallback;
+    try{
+      const parts=new Intl.DateTimeFormat('en-CA',{timeZone:timeZone,year:'numeric',month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit',hourCycle:'h23'}).formatToParts(nowValue instanceof Date?nowValue:new Date(nowValue||Date.now()));
+      const part=name=>parts.find(item=>item.type===name)?.value;
+      const today=part('year')+'-'+part('month')+'-'+part('day'),minute=Number(part('hour'))*60+Number(part('minute'));
+      const riseMinute=Number(rise[2])*60+Number(rise[3]),setMinute=Number(set[2])*60+Number(set[3]);
+      if(rise[1]===set[1])return today===rise[1]&&minute>=riseMinute&&minute<setMinute;
+      return (today>rise[1]||(today===rise[1]&&minute>=riseMinute))&&(today<set[1]||(today===set[1]&&minute<setMinute));
+    }catch(error){return apiFallback;}
+  }
   function normalizeCondition(code,description,dust){
     const n=validNumber(code);
     if(Number.isInteger(n)&&codeMap[n])return {...codeMap[n],code:n};
@@ -2257,7 +2270,7 @@ function escapeHtml(s){return String(s??'').replace(/[&<>'"]/g,m=>({'&':'&amp;',
   let latest={condition:{key:'overcast'},isDay:true,wind:NaN};
   const dustKeys=new Set(['sand','blowing-sand','dust','blowing-dust','sandstorm','dust-storm']);
   function applyMode(){
-    const {condition,isDay,wind}=latest,key=condition.key,daytime=isDay===true||isDay===1||isDay==='1',dusty=dustKeys.has(key),windy=Number.isFinite(validNumber(wind))&&Number(wind)>=30;
+    const {condition,isDay,wind}=latest,key=condition.key,daytime=isDay===true,dusty=dustKeys.has(key),windy=Number.isFinite(validNumber(wind))&&Number(wind)>=30;
     Object.values(layers).forEach(el=>{if(el)el.style.display='none';});
     root.classList.add('active');
     if(dusty){if(layers.dust)layers.dust.style.display='block';if(layers.particles)layers.particles.style.display='block';root.style.setProperty('--hse-dust-strength',String(condition.strength||.72));}
@@ -2265,8 +2278,8 @@ function escapeHtml(s){return String(s??'').replace(/[&<>'"]/g,m=>({'&':'&amp;',
     else if(key==='rain'||key==='heavy-rain'||key==='drizzle'){if(layers.rain)layers.rain.style.display='block';if(layers.rainGlow)layers.rainGlow.style.display='block';}
     else if(key==='snow'){if(layers.snow)layers.snow.style.display='block';if(layers.cloud)layers.cloud.style.display='block';}
     else if(key==='fog'||key==='mist'){if(layers.fog)layers.fog.style.display='block';}
-    else if(key==='sunny'){if(layers.sun)layers.sun.style.display='block';}
-    else if(key==='partly-cloudy'){if(layers.sun)layers.sun.style.display='block';if(layers.cloud)layers.cloud.style.display='block';}
+    else if(key==='sunny'){if(daytime&&layers.sun)layers.sun.style.display='block';}
+    else if(key==='partly-cloudy'){if(daytime&&layers.sun)layers.sun.style.display='block';if(layers.cloud)layers.cloud.style.display='block';}
     else if(key==='cloudy'||key==='overcast'){if(layers.cloud)layers.cloud.style.display='block';}
     if(!daytime&&key!=='unknown'&&layers.night)layers.night.style.display='block';
     if(windy&&!dusty&&!['rain','heavy-rain','drizzle','snow','thunderstorm','fog','mist','unknown'].includes(key)&&layers.wind)layers.wind.style.display='block';
@@ -2278,7 +2291,7 @@ function escapeHtml(s){return String(s??'').replace(/[&<>'"]/g,m=>({'&':'&amp;',
   function setCondition(condition,isDay,wind,visibility){latest={condition:condition&&condition.key?condition:{key:'unknown',label:'Variable conditions',icon:'🌡️'},isDay:isDay,wind:wind,visibility:visibility};return applyMode();}
   function setMode(code,isDay,wind,visibility,dust){return setCondition(normalizeCondition(code,'',dust),isDay,wind,visibility);}
   setCondition(normalizeCondition(3,''),true,NaN,NaN);
-  window.HSEWeatherAmbient={normalizeCondition:normalizeCondition,setCondition:setCondition,setMode:setMode};
+  window.HSEWeatherAmbient={normalizeCondition:normalizeCondition,isDaylight:isDaylight,setCondition:setCondition,setMode:setMode};
 })();
 </script>
 <script id="live-weather-script">
@@ -2299,6 +2312,13 @@ function escapeHtml(s){return String(s??'').replace(/[&<>'"]/g,m=>({'&':'&amp;',
  function clock(s){if(!s)return '--:--';let d=new Date(s);return Number.isNaN(d.getTime())?String(s).slice(-5):d.toLocaleTimeString('en-US',{hour:'2-digit',minute:'2-digit',hour12:true});}
  function windDirection(deg){if(!Number.isFinite(deg))return '--';return ['N','NE','E','SE','S','SW','W','NW'][Math.round(deg/45)%8]+' ('+Math.round(deg)+'°)';}
  function setText(id,value){const el=document.getElementById(id);if(el)el.textContent=value;}
+ function refreshAmbientDaylight(){
+  const data=latestWeatherSnapshot;if(!data||!window.HSEWeatherAmbient)return;
+  const d=data.daily||{},c=data.current||{},index=0,code=c.weather_code!=null&&Number.isFinite(Number(c.weather_code))?Number(c.weather_code):Number(d.weather_code?.[index]);
+  const text=c.weather_description??c.condition??c.description??d.weather_description?.[index]??'';
+  const condition=conditionFrom(code,text,latestDust),isDay=window.HSEWeatherAmbient.isDaylight(d.sunrise?.[index],d.sunset?.[index],data.timezone,c.is_day);
+  window.HSEWeatherAmbient.setCondition(condition,isDay,c.wind_speed_10m,d.visibility?.[index]??c.visibility);
+ }
  function render(data,offline){
   if(!data||!data.daily||!Array.isArray(data.daily.time))return;
   latestWeatherSnapshot=data;latestWeatherOffline=offline;
@@ -2308,9 +2328,8 @@ function escapeHtml(s){return String(s??'').replace(/[&<>'"]/g,m=>({'&':'&amp;',
   const currentWeatherCode=c.weather_code!=null&&Number.isFinite(Number(c.weather_code))?Number(c.weather_code):Number(code);
   const conditionText=c.weather_description??c.condition??c.description??d.weather_description?.[todayIndex]??'';
   const condition=conditionFrom(currentWeatherCode,conditionText,latestDust);
-  const sunrise=d.sunrise?.[todayIndex],sunset=d.sunset?.[todayIndex],now=new Date();
-  const dayFallback=sunrise&&sunset?(now>=new Date(sunrise)&&now<new Date(sunset)):(now.getHours()>=6&&now.getHours()<18);
-  const ambientIsDay=c.is_day!=null&&Number.isFinite(Number(c.is_day))?Number(c.is_day)===1:dayFallback;
+  const sunrise=d.sunrise?.[todayIndex],sunset=d.sunset?.[todayIndex];
+  const ambientIsDay=window.HSEWeatherAmbient?window.HSEWeatherAmbient.isDaylight(sunrise,sunset,data.timezone,c.is_day):Number(c.is_day)===1;
   if(window.HSEWeatherAmbient)window.HSEWeatherAmbient.setCondition(condition,ambientIsDay,c.wind_speed_10m,d.visibility?.[todayIndex]??c.visibility);
   setText('todayDate',dateLabel(d.time[0],{weekday:'long',month:'long',day:'numeric'}));
   setText('todayTemp',(Number.isFinite(currentTemp)?currentTemp:'--')+'°C');
@@ -2361,7 +2380,7 @@ function escapeHtml(s){return String(s??'').replace(/[&<>'"]/g,m=>({'&':'&amp;',
    data.fetchedAt=Date.now();data.locationName='Jafurah Gas Plant';save(data);render(data,false);
   }catch(err){console.warn('HSE weather update failed:',err);if(!load()){status.textContent='WEATHER SERVER BLOCKED • RETRYING...';status.className='weather-status offline';}else{status.textContent='OFFLINE • LAST UPDATE AVAILABLE';status.className='weather-status offline';}}
  }
- load();status.style.cursor='pointer';status.title='Click to refresh weather';status.addEventListener('click',()=>{fetchWeather();fetchDust();});if(navigator.onLine){fetchWeather();fetchDust();}window.addEventListener('online',()=>{fetchWeather();fetchDust();});setInterval(()=>{if(navigator.onLine)fetchWeather();},15*60*1000);setInterval(()=>{if(navigator.onLine)fetchDust();},60*60*1000);
+ load();status.style.cursor='pointer';status.title='Click to refresh weather';status.addEventListener('click',()=>{fetchWeather();fetchDust();});if(navigator.onLine){fetchWeather();fetchDust();}window.addEventListener('online',()=>{fetchWeather();fetchDust();});setInterval(()=>{if(navigator.onLine)fetchWeather();},15*60*1000);setInterval(()=>{if(navigator.onLine)fetchDust();},60*60*1000);setInterval(refreshAmbientDaylight,60*1000);
 })();
 </script>
 
