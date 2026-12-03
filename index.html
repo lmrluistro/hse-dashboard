@@ -642,7 +642,12 @@ body{padding-bottom:calc(76px + env(safe-area-inset-bottom, 0px));}
 </style>
 <style id="hse-weather-ambient">
 /* HSE WEATHER AMBIENT — full-screen foreground weather atmosphere; pointer-events remain disabled so dashboard controls stay usable. */
-#weatherAmbient{position:fixed;inset:0;z-index:2147483000;pointer-events:none;overflow:hidden;opacity:0;transition:opacity 1.2s ease;background:transparent;isolation:isolate}
+#weatherAmbient{position:fixed;inset:0;z-index:1;pointer-events:none;overflow:hidden;opacity:0;transition:opacity 1.2s ease;background:transparent;isolation:isolate}
+/* Keep the atmosphere above the decorative background, never above dashboard cards or controls. */
+.header,.weather-below-header,.project-banner,#dashboardTop,#wrap,.wrap,#hseNav,#hseMenuToggle,.contacts-panel,.contacts-tab,.icom-panel,.icom-tab{position:relative;z-index:2}
+#weatherAmbient .cloud-haze{background:linear-gradient(180deg,rgba(91,119,145,.30),rgba(112,137,158,.16) 48%,rgba(180,197,209,.06));opacity:.9}
+#weatherAmbient .night-haze{background:radial-gradient(circle at 78% 15%,rgba(107,159,255,.18),transparent 25%),rgba(4,19,40,.24)}
+#weatherAmbient .ambient-vignette{opacity:.45}
 #weatherAmbient.active{opacity:1}
 #weatherAmbient .ambient-sun{position:absolute;width:min(55vw,620px);height:min(55vw,620px);right:-10vw;top:-18vw;border-radius:50%;background:radial-gradient(circle,rgba(255,246,174,.82) 0%,rgba(255,221,91,.34) 18%,rgba(255,190,40,.13) 42%,transparent 70%);filter:blur(2px);animation:hseSunPulse 5s ease-in-out infinite}
 #weatherAmbient .ambient-sun:before,#weatherAmbient .ambient-sun:after{content:"";position:absolute;inset:-45%;background:conic-gradient(from 0deg,transparent 0 8%,rgba(255,230,112,.12) 10%,transparent 13% 23%,rgba(255,236,147,.16) 25%,transparent 28% 41%,rgba(255,220,89,.12) 44%,transparent 47% 63%,rgba(255,240,160,.14) 66%,transparent 69% 84%,rgba(255,220,89,.12) 87%,transparent 90%);mask-image:radial-gradient(circle,black 0 35%,transparent 70%);animation:hseSunRotate 28s linear infinite}
@@ -2319,20 +2324,31 @@ function escapeHtml(s){return String(s??'').replace(/[&<>'"]/g,m=>({'&':'&amp;',
     const windy=Number.isFinite(w)&&w>=30;
     Object.values(layers).forEach(el=>{if(el)el.style.display='none'});
     root.classList.add('active');
-    if(dusty){layers.dust.style.display='block';layers.particles.style.display='block';}
-    else if(thunder){layers.rain.style.display='block';layers.rainGlow.style.display='block';layers.lightning.style.display='block';}
-    else if(rain){layers.rain.style.display='block';layers.rainGlow.style.display='block';}
-    else if(snow){layers.snow.style.display='block';layers.cloud.style.display='block';}
-    else if(clear&&isDay){layers.sun.style.display='block';}
-    else if(cloudy||fog){layers.cloud.style.display='block';}
-    else if(!isDay){layers.night.style.display='block';}
-    if(windy&&!dusty&&!rain&&!snow&&!thunder)layers.wind.style.display='block';
+    if(dusty){if(layers.dust)layers.dust.style.display='block';if(layers.particles)layers.particles.style.display='block';}
+    else if(thunder){if(layers.rain)layers.rain.style.display='block';if(layers.rainGlow)layers.rainGlow.style.display='block';if(layers.lightning)layers.lightning.style.display='block';}
+    else if(rain){if(layers.rain)layers.rain.style.display='block';if(layers.rainGlow)layers.rainGlow.style.display='block';}
+    else if(snow){if(layers.snow)layers.snow.style.display='block';if(layers.cloud)layers.cloud.style.display='block';}
+    else if(clear&&isDay){if(layers.sun)layers.sun.style.display='block';}
+    else if(cloudy||fog){if(layers.cloud)layers.cloud.style.display='block';}
+    else if(!isDay){if(layers.night)layers.night.style.display='block';}
+    if(windy&&!dusty&&!rain&&!snow&&!thunder&&layers.wind)layers.wind.style.display='block';
     root.dataset.mode=dusty?'dust':thunder?'thunderstorm':rain?'rain':snow?'snow':clear&&isDay?'sunny':fog?'fog':cloudy?'cloudy':windy?'windy':!isDay?'night':'neutral';
   }
   window.HSEWeatherAmbient={setMode:setMode};
 })();
 </script>
 
+<script id="hse-weather-ambient-bootstrap">
+(function(){
+  function start(){
+    const root=document.getElementById('weatherAmbient');
+    if(!root||!window.HSEWeatherAmbient)return;
+    if(!root.classList.contains('active')) window.HSEWeatherAmbient.setMode(3,true,0,20000);
+  }
+  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',start,{once:true});else start();
+  setTimeout(start,1200);
+})();
+</script>
 <script id="live-weather-script">
 (function(){
  'use strict';
@@ -2361,7 +2377,14 @@ function escapeHtml(s){return String(s??'').replace(/[&<>'"]/g,m=>({'&':'&amp;',
   const d=data.daily,c=data.current||{},todayIndex=0;
   const max=d.temperature_2m_max?.[todayIndex],min=d.temperature_2m_min?.[todayIndex],code=d.weather_code?.[todayIndex];
   const currentTemp=Number.isFinite(c.temperature_2m)?Math.round(c.temperature_2m):Math.round(max);
-  if(window.HSEWeatherAmbient && Number.isFinite(c.weather_code)){window.HSEWeatherAmbient.setMode(c.weather_code,Number(c.is_day)===1,c.wind_speed_10m,c.visibility); }
+  if(window.HSEWeatherAmbient){
+   const ambientCode=Number.isFinite(Number(c.weather_code))?Number(c.weather_code):Number(code);
+   const sunrise=d.sunrise?.[todayIndex],sunset=d.sunset?.[todayIndex];
+   const now=new Date();
+   const dayFallback= sunrise&&sunset ? (now>=new Date(sunrise)&&now<new Date(sunset)) : (now.getHours()>=6&&now.getHours()<18);
+   const ambientIsDay=Number.isFinite(Number(c.is_day))?Number(c.is_day)===1:dayFallback;
+   if(Number.isFinite(ambientCode)) window.HSEWeatherAmbient.setMode(ambientCode,ambientIsDay,c.wind_speed_10m,d.visibility?.[todayIndex]??c.visibility);
+  }
   setText('todayDate',dateLabel(d.time[0],{weekday:'long',month:'long',day:'numeric'}));
   setText('todayTemp',(Number.isFinite(currentTemp)?currentTemp:'--')+'°C');
   setText('todayCondition',description(Number.isFinite(c.weather_code)?c.weather_code:code));
