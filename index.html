@@ -57,22 +57,6 @@
 @media (max-width:600px){.project-banner{display:none;height:0}.project-banner img{display:none}}
 .wrap{padding:20px;max-width:1900px;margin:auto}h2.section{margin:0 0 10px;font-size:22px}.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:18px 0 26px}.card{background:#fff;border-radius:8px;padding:15px 16px;box-shadow:0 3px 9px rgba(0,0,0,.12);min-height:110px}.label{font-size:14px;color:#51606d;margin-bottom:8px}.value{font-size:31px;font-weight:800;color:#111}.sub{margin-top:5px;color:#65727e}.monthly-warning-total{margin-top:12px;padding-top:9px;border-top:1px solid rgba(81,96,109,.16)}.monthly-warning-total-label{font-size:14px;line-height:normal;font-weight:400;letter-spacing:normal;color:#51606d;margin-bottom:8px}.monthly-warning-total-value{font-size:31px;line-height:1.15;font-weight:800;color:#d71920}.stopwork-monthly-total-value{color:#e87917}.red .value{color:#d71920}.orange .value{color:#e87917}.green .value{color:#087f3d}.searchbox{background:#fff;border-radius:8px;padding:16px;box-shadow:0 3px 9px rgba(0,0,0,.12)}.searchbox input{width:100%;height:52px;border:2px solid #d3d8dc;border-radius:7px;padding:0 16px;font-size:16px;outline:none}.searchbox input:focus{border-color:#e31b23}.status{margin-top:8px;color:#64717d;min-height:20px}.error{color:#d71920}.result{margin-top:12px;background:#fff;border-radius:8px;box-shadow:0 3px 9px rgba(0,0,0,.12);overflow:hidden}.profile{display:grid;grid-template-columns:repeat(4,1fr);gap:0;border-bottom:1px solid #ddd}.profile.hyundai-safety{background:#002c5f;color:#fff;border-radius:8px}.profile.hyundai-safety .field{border-right:1px solid rgba(255,255,255,.28);border-bottom:1px solid rgba(255,255,255,.28)}.profile.hyundai-safety .field b{color:#dbe8f5}.profile.hyundai-safety .field span{color:#fff}.field{padding:12px 14px;border-right:1px solid #e0e0e0;border-bottom:1px solid #e0e0e0}.field b{display:block;color:#5d6974;font-size:12px;margin-bottom:4px}.field span{font-weight:700}.warnings-title{padding:13px 14px;background:#f4f6f7;font-weight:800}.warning{padding:12px 14px;border-top:1px solid #e1e5e8}.warning-head{display:flex;justify-content:space-between;font-weight:700;margin-bottom:6px}.warning small{color:#5e6973}.noresult{padding:22px;text-align:center;color:#6b747c;background:#fff;border-radius:8px;margin-top:12px}@media(max-width:1100px){.header h1{font-size:22px}.kpis{grid-template-columns:repeat(2,1fr)}.profile{grid-template-columns:repeat(2,1fr)}}@media(max-width:650px){.logo{display:none}.header{height:90px}.header h1{font-size:18px}.header p{font-size:13px}.wrap{padding:10px}.kpis{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.kpis .card{min-width:0;padding:12px 11px;min-height:100px}.kpis .label{font-size:12px;line-height:1.2}.kpis .value{font-size:25px}.kpis .sub{font-size:11px;line-height:1.3}.profile{grid-template-columns:1fr}}
 
-
-/* ===== HSE CONTACTS / PHONEBOOK PANEL ===== */
-.contacts-tab{
-  position:fixed;right:10px;top:10px;
-  width:110px;height:34px;
-  background:#18242d;color:#fff;
-  border-radius:8px;
-  display:flex;align-items:center;justify-content:center;
-  cursor:pointer;z-index:100001;
-  writing-mode:horizontal-tb;
-  font-weight:800;letter-spacing:.5px;font-size:12px;
-  box-shadow:0 4px 14px rgba(0,0,0,.25);
-  transition:right .25s ease,background .2s ease,transform .2s ease;
-}
-.contacts-tab:hover{background:#087f3d}
-
 /* ===== PRIORITY EMERGENCY CONTACTS ===== */
 .emergency-priority{padding:10px 10px 8px;background:#fff;border-bottom:2px solid #d8d8d8}
 .emergency-priority-title{font-weight:1000;font-size:15px;color:#d40000;text-align:center;margin-bottom:8px;letter-spacing:.4px}
@@ -284,20 +268,6 @@
 @keyframes stopBarGrow{from{width:0}to{width:var(--bar-width)}}
 @media(max-width:1100px){.stop-top5-card{grid-column:span 3}.stop-top5-wrap{gap:12px}.stop-half+.stop-half{padding-left:12px}.stop-row{grid-template-columns:95px minmax(60px,1fr) 26px}}
 @media(max-width:700px){.stop-top5-card{grid-column:span 1}.stop-top5-wrap{grid-template-columns:1fr}.stop-half+.stop-half{border-left:0;border-top:1px solid rgba(232,121,23,.2);padding-left:0;padding-top:10px;margin-top:5px}.stop-row{grid-template-columns:100px minmax(60px,1fr) 26px}}
-/* ===== ICOM RADIO SLIDE PANEL ===== */
-.icom-tab{
-  position:fixed;right:10px;top:52px;
-  width:110px;height:34px;
-  background:#087f3d;color:#fff;
-  border-radius:8px;
-  display:flex;align-items:center;justify-content:center;
-  cursor:pointer;z-index:100000;
-  writing-mode:horizontal-tb;
-  font-weight:800;letter-spacing:.5px;font-size:12px;
-  box-shadow:0 4px 14px rgba(0,0,0,.25);
-  transition:right .25s ease,background .2s ease,transform .2s ease;
-}
-.icom-tab:hover{background:#065f2e}
 .icom-panel{
   position:fixed;right:-500px;top:0;
   width:500px;height:100vh;
@@ -307,7 +277,6 @@
   display:flex;flex-direction:column;
 }
 .icom-panel.open{right:0}
-.icom-panel.open + .icom-tab{right:500px}
 .icom-head{
   height:72px;background:#18242d;color:#fff;
   display:flex;align-items:center;justify-content:space-between;
@@ -344,7 +313,6 @@
 .icom-empty{padding:30px;text-align:center;color:#71808b}
 @media(max-width:600px){
   .icom-panel{width:92vw;right:-92vw}
-  .icom-panel.open + .icom-tab{right:92vw}
   .icom-row{grid-template-columns:70px 1fr}
   .icom-position{grid-column:2}
 }
@@ -416,40 +384,7 @@
 }
 </style>
 
-<style id="panel-tabs-position-final">
-/* Panel controls restored to the original vertical side-tab style.
-   Both tabs are positioned below the 120px desktop header. */
-.contacts-tab{
-  position:fixed;right:0;top:135px;
-  width:42px;height:125px;
-  background:#18242d;color:#fff;
-  border-radius:12px 0 0 12px;
-  display:flex;align-items:center;justify-content:center;
-  cursor:pointer;z-index:100001;
-  writing-mode:vertical-rl;
-  font-weight:800;letter-spacing:.5px;font-size:12px;
-  box-shadow:0 4px 14px rgba(0,0,0,.25);
-  transition:right .25s ease,background .2s ease;
-}
-.icom-tab{
-  position:fixed;right:0;top:275px;
-  width:42px;height:110px;
-  background:#087f3d;color:#fff;
-  border-radius:12px 0 0 12px;
-  display:flex;align-items:center;justify-content:center;
-  cursor:pointer;z-index:100000;
-  writing-mode:vertical-rl;
-  font-weight:800;letter-spacing:.5px;font-size:12px;
-  box-shadow:0 4px 14px rgba(0,0,0,.25);
-  transition:right .25s ease,background .2s ease;
-}
-.icom-panel.open + .icom-tab{right:500px;transform:none;}
-@media(max-width:600px){
-  .contacts-tab{top:105px;width:38px;height:115px;}
-  .icom-tab{top:235px;width:38px;height:105px;}
-  .icom-panel.open + .icom-tab{right:92vw;transform:none;}
-}
-</style>
+
 
 <style id="dashboard-50pct-translucent-boxes">
 /* ===== 25% TRANSLUCENT DASHBOARD BOXES =====
@@ -497,8 +432,6 @@ body{padding-bottom:calc(76px + env(safe-area-inset-bottom, 0px));}
   .header{height:auto !important; min-height:112px; padding:calc(25px + env(safe-area-inset-top, 0px)) 10px 15px !important;}
   .header h1{font-size:17px !important; line-height:1.18; overflow-wrap:anywhere; transform:translateY(-6px) !important;}
   .header p{font-size:12px !important; line-height:1.2; margin-top:7px; transform:translateY(-6px) !important;}
-  .contacts-tab{top:calc(120px + env(safe-area-inset-top, 0px)) !important;}
-  .icom-tab{top:calc(260px + env(safe-area-inset-top, 0px)) !important;}
 
 }
 </style>
@@ -696,40 +629,6 @@ body{padding-bottom:calc(76px + env(safe-area-inset-bottom, 0px));}
   right:auto !important;
 }
 
-/* Keep the tabs ultra-slim vertical side buttons */
-.contacts-tab,
-.icom-tab{
-  position:fixed !important;
-  left:0 !important;
-  right:auto !important;
-  display:flex !important;
-  align-items:center !important;
-  justify-content:center !important;
-  writing-mode:vertical-rl !important;
-  transform:none !important;
-  font-size:9px !important;
-  letter-spacing:.25px !important;
-  border-radius:0 7px 7px 0 !important;
-  z-index:100001 !important;
-  overflow:hidden !important;
-}
-.contacts-tab{
-  top:135px !important;
-  width:25px !important;
-  height:94px !important;
-}
-.icom-tab{
-  top:240px !important;
-  width:25px !important;
-  height:84px !important;
-}
-
-/* Attach the tab neatly to the drawer edge when open */
-.icom-panel.open + .icom-tab{
-  left:300px !important;
-  right:auto !important;
-}
-
 @media(max-width:600px){
   .icom-panel{
     width:82vw !important;
@@ -738,42 +637,11 @@ body{padding-bottom:calc(76px + env(safe-area-inset-bottom, 0px));}
   .icom-panel.open{
     left:0 !important;
   }
-  .contacts-tab{
-    left:0 !important;
-    top:105px !important;
-    width:23px !important;
-    height:88px !important;
-  }
-  .icom-tab{
-    left:0 !important;
-    top:205px !important;
-    width:23px !important;
-    height:80px !important;
-  }
-  .icom-panel.open + .icom-tab{
-    left:82vw !important;
-  }
 }
 </style>
 
 
-<style id="translucent-contact-icom-tabs">
-/* ===== CONTACTS + ICOM TABS: 20% TRANSLUCENT ===== */
-.contacts-tab{
-  background:rgba(24,36,45,0.10) !important;
-  color:#fff !important;
-  border:1px solid rgba(255,255,255,0.28) !important;
-  backdrop-filter:blur(6px) !important;
-  -webkit-backdrop-filter:blur(6px) !important;
-}
-.icom-tab{
-  background:rgba(8,127,61,0.10) !important;
-  color:#fff !important;
-  border:1px solid rgba(255,255,255,0.28) !important;
-  backdrop-filter:blur(6px) !important;
-  -webkit-backdrop-filter:blur(6px) !important;
-}
-</style>
+
 <style id="jafurah-5day-weather-final">
 /* ===== JAFURAH 5-DAY WEATHER — FLEXIBLE GLASS CARDS ===== */
 .weather-below-header{padding:10px 10px 5px !important;}
@@ -877,12 +745,6 @@ body{padding-bottom:calc(76px + env(safe-area-inset-bottom, 0px));}
   -webkit-backdrop-filter:blur(5px) !important;backdrop-filter:blur(5px) !important;
 }
 .weather-day{background:rgba(8,169,223,.70) !important;border-bottom:1px solid rgba(255,255,255,.18);}
-.contacts-tab,.icom-tab{
-  backdrop-filter:blur(6px) !important;-webkit-backdrop-filter:blur(6px) !important;
-  border:1px solid rgba(255,255,255,.22) !important;
-}
-.contacts-tab{background:rgba(24,36,45,.10) !important;}
-.icom-tab{background:rgba(8,127,61,.10) !important;}
 @media(prefers-reduced-motion:reduce){.weather-icon,.weather-icon *{animation:none !important;}}
 </style>
 
@@ -1054,8 +916,8 @@ html{scroll-behavior:smooth;scroll-padding-top:20px;overflow-x:clip}body{min-wid
 .header{height:clamp(104px,9vw,140px)}.header-center{max-width:min(72vw,1000px);padding:0 12px}.header h1{font-size:clamp(22px,2.1vw,34px)}.header p{font-size:clamp(12px,1.15vw,18px)}.logo.hyundai,.logo.aramco{width:clamp(104px,12vw,180px);height:clamp(60px,6vw,90px)}
 .kpis{grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(10px,1.2vw,18px)}.kpis>.card{min-width:0;overflow-wrap:anywhere}.card{min-width:0}.weather-dashboard-layout{min-width:0}.weather-below-inner{width:calc(100% - 2*var(--hse-gutter));max-width:1900px}.result,.contacts-panel,.icom-panel{max-width:100vw}.searchbox input,.contacts-search input,.icom-search input{max-width:100%;min-width:0}.stop-top5-wrap,.issuer-layout{min-width:0}.stop-top5-card,.warning-category-card,#topIssuerCard{min-width:0}.contact-row{grid-template-columns:minmax(0,1.2fr) minmax(0,1fr) minmax(70px,.8fr)}
 @media(max-width:1100px){:root{--hse-rail:184px}.wrap{padding-left:calc(var(--hse-rail) + var(--hse-gutter))}.kpis{grid-template-columns:repeat(2,minmax(0,1fr))}.header-center{max-width:68vw}.weather-below-inner{width:calc(100% - 2*var(--hse-gutter))}.contact-row{grid-template-columns:1fr 1fr;gap:4px 10px}.contact-company{text-align:left}}
-@media(max-width:700px){:root{--hse-gutter:12px}.wrap{padding:12px var(--hse-gutter) 28px;margin:0;width:100%}#hseMenuToggle{display:block}#hseNav{width:min(84vw,300px);transform:translateX(-105%);transition:transform .22s ease;box-shadow:5px 0 22px #00152a55;padding-top:74px}body.hse-nav-open #hseNav{transform:translateX(0)}body.hse-nav-open:after{content:"";position:fixed;z-index:var(--z-nav-backdrop);inset:0;background:#00152a66;pointer-events:none}body.hse-nav-open{overflow:hidden}.header{height:auto;min-height:94px;padding:13px 56px 13px 12px}.header-center{max-width:100%;width:100%;transform:none}.header h1{font-size:clamp(18px,5vw,24px);transform:none;line-height:1.15}.header p{font-size:clamp(11px,3.2vw,14px);line-height:1.25;transform:none;margin-top:5px}.logo{display:none}.weather-below-inner{width:calc(100% - 2*var(--hse-gutter))}.weather-below-header{padding-top:10px}.kpis{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:12px 0 20px}.kpis .card{padding:12px;min-height:unset}.kpis .value{font-size:clamp(21px,6vw,28px);overflow-wrap:anywhere}.kpis .label{font-size:12px;line-height:1.25}.kpis .sub{font-size:11px;line-height:1.3}.profile{grid-template-columns:repeat(2,minmax(0,1fr))}.profile .field{padding:10px}.searchbox{padding:12px}.searchbox input{height:48px;font-size:16px;padding:0 12px}.contacts-panel,.icom-panel{width:100vw!important;max-width:100vw;height:100dvh;right:-100vw}.contacts-panel.open,.icom-panel.open{right:0}.contact-row{grid-template-columns:1fr 1fr;padding:12px}.contact-name{grid-column:1/-1}.contacts-tab{top:auto;right:12px;bottom:14px;width:auto;min-width:112px;height:46px;padding:0 14px}.contacts-head{min-height:68px;height:auto;padding:12px 16px}.contacts-list{overscroll-behavior:contain}.emergency-priority-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.emergency-priority-number{font-size:clamp(15px,4.5vw,19px)}.stop-top5-wrap{grid-template-columns:minmax(0,1fr)!important}.stop-half+.stop-half{border-left:0;padding-left:0;border-top:1px solid #e8c69f;padding-top:12px;margin-top:8px}.stop-row{grid-template-columns:minmax(76px,100px) minmax(45px,1fr) 28px;gap:6px}.warning-head{gap:10px;flex-wrap:wrap}.category-list{grid-template-columns:repeat(2,minmax(0,1fr));column-gap:10px}.issuer-layout{grid-template-columns:minmax(0,1fr)!important}.issuer-rankings{border-left:0;padding-left:0;border-top:1px solid #d5e8db;padding-top:10px;margin-top:8px}.result{overflow-wrap:anywhere}.result *{max-width:100%}h2.section{font-size:20px;margin-top:20px!important}.oilgas-watermark svg{min-width:0;width:150%;opacity:.6}}
-@media(max-width:380px){.wrap{padding-left:9px;padding-right:9px}.kpis{gap:8px}.kpis .card{padding:10px 9px}.profile{grid-template-columns:minmax(0,1fr)}.emergency-priority-grid{grid-template-columns:minmax(0,1fr)}.category-list{grid-template-columns:minmax(0,1fr)}.contact-row{grid-template-columns:minmax(0,1fr)}.contact-name{grid-column:auto}.contacts-tab{right:8px;bottom:10px}}
+@media(max-width:700px){:root{--hse-gutter:12px}.wrap{padding:12px var(--hse-gutter) 28px;margin:0;width:100%}#hseMenuToggle{display:block}#hseNav{width:min(84vw,300px);transform:translateX(-105%);transition:transform .22s ease;box-shadow:5px 0 22px #00152a55;padding-top:74px}body.hse-nav-open #hseNav{transform:translateX(0)}body.hse-nav-open:after{content:"";position:fixed;z-index:var(--z-nav-backdrop);inset:0;background:#00152a66;pointer-events:none}body.hse-nav-open{overflow:hidden}.header{height:auto;min-height:94px;padding:13px 56px 13px 12px}.header-center{max-width:100%;width:100%;transform:none}.header h1{font-size:clamp(18px,5vw,24px);transform:none;line-height:1.15}.header p{font-size:clamp(11px,3.2vw,14px);line-height:1.25;transform:none;margin-top:5px}.logo{display:none}.weather-below-inner{width:calc(100% - 2*var(--hse-gutter))}.weather-below-header{padding-top:10px}.kpis{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:12px 0 20px}.kpis .card{padding:12px;min-height:unset}.kpis .value{font-size:clamp(21px,6vw,28px);overflow-wrap:anywhere}.kpis .label{font-size:12px;line-height:1.25}.kpis .sub{font-size:11px;line-height:1.3}.profile{grid-template-columns:repeat(2,minmax(0,1fr))}.profile .field{padding:10px}.searchbox{padding:12px}.searchbox input{height:48px;font-size:16px;padding:0 12px}.contacts-panel,.icom-panel{width:100vw!important;max-width:100vw;height:100dvh;right:-100vw}.contacts-panel.open,.icom-panel.open{right:0}.contact-row{grid-template-columns:1fr 1fr;padding:12px}.contact-name{grid-column:1/-1}.contacts-head{min-height:68px;height:auto;padding:12px 16px}.contacts-list{overscroll-behavior:contain}.emergency-priority-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.emergency-priority-number{font-size:clamp(15px,4.5vw,19px)}.stop-top5-wrap{grid-template-columns:minmax(0,1fr)!important}.stop-half+.stop-half{border-left:0;padding-left:0;border-top:1px solid #e8c69f;padding-top:12px;margin-top:8px}.stop-row{grid-template-columns:minmax(76px,100px) minmax(45px,1fr) 28px;gap:6px}.warning-head{gap:10px;flex-wrap:wrap}.category-list{grid-template-columns:repeat(2,minmax(0,1fr));column-gap:10px}.issuer-layout{grid-template-columns:minmax(0,1fr)!important}.issuer-rankings{border-left:0;padding-left:0;border-top:1px solid #d5e8db;padding-top:10px;margin-top:8px}.result{overflow-wrap:anywhere}.result *{max-width:100%}h2.section{font-size:20px;margin-top:20px!important}.oilgas-watermark svg{min-width:0;width:150%;opacity:.6}}
+@media(max-width:380px){.wrap{padding-left:9px;padding-right:9px}.kpis{gap:8px}.kpis .card{padding:10px 9px}.profile{grid-template-columns:minmax(0,1fr)}.emergency-priority-grid{grid-template-columns:minmax(0,1fr)}.category-list{grid-template-columns:minmax(0,1fr)}.contact-row{grid-template-columns:minmax(0,1fr)}.contact-name{grid-column:auto}}
 @media(orientation:landscape) and (max-height:520px) and (max-width:900px){.header{min-height:78px}.weather-below-header{padding-top:6px}.contacts-panel,.icom-panel{height:100dvh}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}#hseNav{transition:none}}
 </style>
@@ -1098,7 +960,6 @@ html{scroll-behavior:smooth;scroll-padding-top:20px;overflow-x:clip}body{min-wid
   max-width:100vw;
   box-sizing:border-box;
 }
-.icom-panel.open + .icom-tab{right:540px}
 .icom-row{
   grid-template-columns:58px minmax(0,1.25fr) minmax(0,1fr);
   gap:10px;
@@ -1110,7 +971,6 @@ html{scroll-behavior:smooth;scroll-padding-top:20px;overflow-x:clip}body{min-wid
 }
 @media(max-width:600px){
   .icom-panel{width:100vw;right:-100vw}
-  .icom-panel.open + .icom-tab{right:100vw}
   .icom-row{
     grid-template-columns:48px minmax(0,1.15fr) minmax(0,1fr);
     gap:8px;
@@ -1250,7 +1110,7 @@ html{scroll-behavior:smooth;scroll-padding-top:20px;overflow-x:clip}body{min-wid
   </div>
   <div id="contactsList" class="contacts-list"></div>
 </div>
-<button id="contactsTab" class="contacts-tab" type="button" title="Open HSE Contacts" aria-controls="contactsPanel" aria-expanded="false">📇 CONTACTS</button>
+
 <!-- ICOM RADIO TRACKER -->
 <div id="icomPanel" class="icom-panel" aria-label="ICOM Radio Tracker">
   <div class="icom-head">
@@ -1267,7 +1127,7 @@ html{scroll-behavior:smooth;scroll-padding-top:20px;overflow-x:clip}body{min-wid
   </div>
   <div id="icomList" class="icom-list"></div>
 </div>
-<button id="icomTab" class="icom-tab" type="button" title="Open ICOM Radio Tracker" aria-controls="icomPanel" aria-expanded="false">📻 ICOM</button>
+
 
 
 <!-- OFFLINE HSE AI ASSISTANT -->
@@ -2321,12 +2181,10 @@ function escapeHtml(s){return String(s??'').replace(/[&<>'"]/g,m=>({'&':'&amp;',
 <style id="responsive-visual-fixes">
 /* Final responsive placement for the fixed navigation and floating utility panels. */
 #dashboardTop{position:relative;z-index:2}
-.contacts-tab,.icom-tab{font-family:inherit;appearance:none;-webkit-appearance:none}
 @media(max-width:850px) and (min-width:701px){.logo.hyundai{left:60px!important}}
 @media(min-width:851px){.logo.hyundai{left:calc(var(--hse-rail) + 8px)}.header{padding-left:var(--hse-rail)}.weather-below-header{width:min(100%,1900px);margin:0 auto;padding-left:calc(var(--hse-rail) + var(--hse-gutter))!important;padding-right:var(--hse-gutter)!important}.weather-below-inner{width:100%!important;max-width:none!important;margin:0!important}.jafurah-weather-title{width:100%!important;margin-left:0!important}}
 @media(max-width:850px){:root{--hse-rail:0px}.wrap{padding-left:var(--hse-gutter)}#hseMenuToggle{display:block}#hseNav{width:min(84vw,300px);transform:translateX(-105%);padding-top:74px}body.hse-nav-open #hseNav{transform:translateX(0)}.header{padding-left:58px}.header-center{max-width:100%}.weather-below-header{width:100%;margin:0;padding-left:0!important;padding-right:0!important}.weather-below-inner{width:calc(100% - 2*var(--hse-gutter))!important;max-width:none!important;margin:0 auto!important}.jafurah-weather-title{margin-left:0!important;width:100%!important}}
 @media(max-width:700px){
-  body{padding-bottom:calc(78px + env(safe-area-inset-bottom,0px))!important}
   .wrap{padding-left:var(--hse-gutter);padding-right:var(--hse-gutter)}
   .header{padding:13px 12px 13px 60px}.header-center{max-width:100%;width:100%}
   .contacts-panel{position:fixed!important;inset:0 0 0 auto!important;right:-100vw!important;width:100vw!important;max-width:100vw!important;height:100vh!important;height:100dvh!important;z-index:var(--z-contacts)!important}
@@ -2335,14 +2193,10 @@ function escapeHtml(s){return String(s??'').replace(/[&<>'"]/g,m=>({'&':'&amp;',
   #icomPanel.open{left:0!important;right:auto!important}
   .contacts-close,.icom-close{position:relative;z-index:var(--z-contacts-close)!important}
   .contacts-list,.icom-list{min-height:0;overflow:auto;overscroll-behavior:contain}
-  .contacts-tab,.icom-tab{position:fixed!important;top:auto!important;left:auto!important;bottom:calc(12px + env(safe-area-inset-bottom,0px))!important;width:min(112px,calc((100vw - 42px)/2))!important;min-width:0!important;height:46px!important;display:flex!important;align-items:center!important;justify-content:center!important;writing-mode:horizontal-tb!important;transform:none!important;padding:0 8px!important;border:1px solid rgba(255,255,255,.42)!important;border-radius:12px!important;color:#fff!important;font-size:12px!important;font-weight:850!important;line-height:1!important;letter-spacing:.03em!important;white-space:nowrap!important;text-align:center!important;box-shadow:0 6px 18px rgba(0,0,0,.35)!important;-webkit-backdrop-filter:blur(12px)!important;backdrop-filter:blur(12px)!important;z-index:var(--z-overlay)!important;touch-action:manipulation}
-  .contacts-tab{right:calc(12px + min(112px,calc((100vw - 42px)/2)) + 10px)!important;background:rgba(18,42,61,.92)!important}
-  .icom-tab{right:12px!important;background:rgba(8,105,64,.94)!important}
-  .contacts-tab:focus-visible,.icom-tab:focus-visible{outline:3px solid #8edbff!important;outline-offset:2px}
   .emergency-priority-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
 }
-@media(max-width:380px){.wrap{padding-left:9px;padding-right:9px}.contacts-tab,.icom-tab{font-size:11px!important}}
-@media(orientation:landscape) and (max-height:520px) and (max-width:900px){body{padding-bottom:calc(64px + env(safe-area-inset-bottom,0px))!important}.header{min-height:78px}.weather-below-header{padding-top:6px}.contacts-panel,.icom-panel{height:100vh;height:100dvh}}
+@media(max-width:380px){.wrap{padding-left:9px;padding-right:9px}}
+@media(orientation:landscape) and (max-height:520px) and (max-width:900px){.header{min-height:78px}.weather-below-header{padding-top:6px}.contacts-panel,.icom-panel{height:100vh;height:100dvh}}
 </style>
 <script id="responsive-navigation-controller">
 (function(){
@@ -2350,8 +2204,8 @@ function escapeHtml(s){return String(s??'').replace(/[&<>'"]/g,m=>({'&':'&amp;',
   const button=document.getElementById('hseMenuToggle');
   const nav=document.getElementById('hseNav');
   const panels={
-    contacts:{panel:document.getElementById('contactsPanel'),tab:document.getElementById('contactsTab'),close:document.getElementById('contactsClose'),input:document.getElementById('contactsSearch')},
-    icom:{panel:document.getElementById('icomPanel'),tab:document.getElementById('icomTab'),close:document.getElementById('icomClose'),input:document.getElementById('icomSearch')}
+    contacts:{panel:document.getElementById('contactsPanel'),close:document.getElementById('contactsClose'),input:document.getElementById('contactsSearch')},
+    icom:{panel:document.getElementById('icomPanel'),close:document.getElementById('icomClose'),input:document.getElementById('icomSearch')}
   };
   if(!button||!nav)return;
 
@@ -2368,7 +2222,7 @@ function escapeHtml(s){return String(s??'').replace(/[&<>'"]/g,m=>({'&':'&amp;',
   }
   function closeAll(){
     body.classList.remove('hse-nav-open','contacts-open','icom-open');
-    Object.values(panels).forEach(item=>{clearPanelPosition(item.panel);item.tab?.setAttribute('aria-expanded','false');});
+    Object.values(panels).forEach(item=>clearPanelPosition(item.panel));
     body.style.removeProperty('overflow');
     document.documentElement.style.removeProperty('overflow');
     syncMenu();
@@ -2383,7 +2237,6 @@ function escapeHtml(s){return String(s??'').replace(/[&<>'"]/g,m=>({'&':'&amp;',
     const item=panels[name];
     if(!item||!item.panel)return;
     item.panel.classList.add('open');
-    item.tab?.setAttribute('aria-expanded','true');
     body.classList.add(name+'-open');
     if(item.input)setTimeout(()=>item.input.focus({preventScroll:true}),120);
   }
@@ -2403,7 +2256,6 @@ function escapeHtml(s){return String(s??'').replace(/[&<>'"]/g,m=>({'&':'&amp;',
     closeAll();
   });
   Object.entries(panels).forEach(([name,item])=>{
-    item.tab?.addEventListener('click',function(event){event.preventDefault();openPanel(name);});
     item.close?.addEventListener('click',function(event){event.preventDefault();event.stopPropagation();closePanel(name);});
   });
   body.addEventListener('click',function(event){
